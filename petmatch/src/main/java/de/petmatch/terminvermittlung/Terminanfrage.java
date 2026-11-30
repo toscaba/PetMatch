@@ -63,4 +63,43 @@ public class Terminanfrage {
     public TerminStatus getStatus() {
         return status;
     }
+
+    // Bestätigt eine Anfrage, wenn sie noch offen ist.
+    public void bestaetigen() {
+
+        if (status != TerminStatus.ANGEFRAGT) {
+            throw new IllegalStateException(
+                    "Nur offene Anfragen können bestätigt werden."
+            );
+        }
+
+        status = TerminStatus.BESTAETIGT;
+    }
+
+
+    // Lehnt eine Anfrage ab, wenn sie noch offen ist.
+    public void ablehnen() {
+
+        if (status != TerminStatus.ANGEFRAGT) {
+            throw new IllegalStateException(
+                    "Nur offene Anfragen können abgelehnt werden."
+            );
+        }
+
+        status = TerminStatus.ABGELEHNT;
+    }
+
+
+    // Der Interessent zieht seine Anfrage zurück.
+    // Nach einer Bestätigung ist das nicht mehr möglich.
+    public void zurueckziehen() {
+
+        if (status != TerminStatus.ANGEFRAGT) {
+            throw new IllegalStateException(
+                    "Nur offene Anfragen können zurückgezogen werden."
+            );
+        }
+
+        status = TerminStatus.ZURUECKGEZOGEN;
+    }
 }

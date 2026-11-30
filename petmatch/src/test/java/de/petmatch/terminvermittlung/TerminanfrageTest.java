@@ -51,7 +51,72 @@ class TerminanfrageTest {
                 new Terminanfrage(1L, 5L, 20L, gestern)
         );
     }
+    // TEST 5: Eine angefragte Anfrage kann bestätigt werden.
+    @Test
+    void testBestaetigen() {
+        Terminanfrage anfrage = neueAnfrage();
 
+        anfrage.bestaetigen();
+
+        assertEquals(TerminStatus.BESTAETIGT, anfrage.getStatus());
+    }
+
+
+    // TEST 6: Eine angefragte Anfrage kann abgelehnt werden.
+    @Test
+    void testAblehnen() {
+        Terminanfrage anfrage = neueAnfrage();
+
+        anfrage.ablehnen();
+
+        assertEquals(TerminStatus.ABGELEHNT, anfrage.getStatus());
+    }
+
+
+    // TEST 7: Eine angefragte Anfrage kann zurückgezogen werden.
+    @Test
+    void testZurueckziehen() {
+        Terminanfrage anfrage = neueAnfrage();
+
+        anfrage.zurueckziehen();
+
+        assertEquals(TerminStatus.ZURUECKGEZOGEN, anfrage.getStatus());
+    }
+
+
+    // TEST 8: Eine bestätigte Anfrage kann nicht mehr zurückgezogen werden.
+    @Test
+    void testZurueckziehenNachBestaetigung() {
+        Terminanfrage anfrage = neueAnfrage();
+        anfrage.bestaetigen();
+
+        assertThrows(IllegalStateException.class, anfrage::zurueckziehen);
+
+        // Der Status bleibt unverändert.
+        assertEquals(TerminStatus.BESTAETIGT, anfrage.getStatus());
+    }
+
+
+    // TEST 9: Eine abgelehnte Anfrage kann nicht mehr bestätigt werden.
+    @Test
+    void testBestaetigenNachAblehnung() {
+        Terminanfrage anfrage = neueAnfrage();
+        anfrage.ablehnen();
+
+        assertThrows(IllegalStateException.class, anfrage::bestaetigen);
+
+        assertEquals(TerminStatus.ABGELEHNT, anfrage.getStatus());
+    }
+
+
+    // TEST 10: Eine Anfrage kann nicht zweimal bestätigt werden.
+    @Test
+    void testDoppelteBestaetigung() {
+        Terminanfrage anfrage = neueAnfrage();
+        anfrage.bestaetigen();
+
+        assertThrows(IllegalStateException.class, anfrage::bestaetigen);
+    }
 
     // Hilfsmethode: Erstellt eine gültige Standard-Anfrage.
     private Terminanfrage neueAnfrage() {
