@@ -9,13 +9,21 @@ import de.petmatch.nutzerverwaltung.NutzerRepository;
 import de.petmatch.nutzerverwaltung.NutzerVerwaltung;
 import de.petmatch.nutzerverwaltung.Rolle;
 
+import de.petmatch.terminvermittlung.Terminanfrage;
+import de.petmatch.terminvermittlung.TerminanfrageRepository;
+import de.petmatch.terminvermittlung.TerminStatus;
+import de.petmatch.terminvermittlung.TerminVerwaltung;
+
 import io.javalin.Javalin;
 import io.javalin.http.Context;
+import io.javalin.http.ForbiddenResponse;
 import io.javalin.http.NotFoundResponse;
 import io.javalin.http.staticfiles.Location;
 
 import java.util.function.Consumer;
 import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 
 public class App {
 
@@ -71,6 +79,21 @@ public class App {
         de.petmatch.nutzerverwaltung.Vermittlerprofil vermittlerprofil
     ) {}
 
+    // Daten aus dem Formular für eine Terminanfrage
+    record TerminDaten(
+            Long tierId,
+            String wunschtermin
+    ) {}
+
+    // Antwortobjekt für eine Terminanfrage
+    record TerminAntwort(
+            Long id,
+            Long tierId,
+            Long nutzerId,
+            String wunschtermin,
+            TerminStatus status
+    ) {}
+
     // Repositories und Nutzerverwaltung
     private static final TierRepository repository =
         new TierRepository();
@@ -80,6 +103,13 @@ public class App {
 
     private static final NutzerVerwaltung nutzerVerwaltung =
         new NutzerVerwaltung(nutzerRepository);
+
+    // Terminvermittlung: nutzt dasselbe TierRepository wie die Tierverwaltung
+    private static final TerminanfrageRepository terminanfrageRepository =
+            new TerminanfrageRepository();
+
+    private static final TerminVerwaltung terminVerwaltung =
+            new TerminVerwaltung(terminanfrageRepository, repository);
 
     public static void main(String[] args) {
 
@@ -91,6 +121,7 @@ public class App {
 
         tierRoutenRegistrieren(app);
         nutzerRoutenRegistrieren(app);
+        terminRoutenRegistrieren(app);
 
         // Fehlerbehandlung
         app.exception(IllegalArgumentException.class,
@@ -290,6 +321,68 @@ public class App {
     }
 
     // ==========================================
+    // TERMINVERMITTLUNG
+    // ==========================================
+
+    private static void terminRoutenRegistrieren(Javalin app) {
+
+        // Interessent stellt eine Terminanfrage
+        app.post("/api/termine", ctx -> {
+
+            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);
+
+            TerminDaten d = ctx.bodyAsClass(TerminDaten.class);
+
+            Terminanfrage anfrage = terminVerwaltung.anfrageStellen(
+                    d.tierId(),
+                    nutzer.getId(),
+                    wunschterminLesen(d.wunschtermin())
+            );
+
+            ctx.status(201).json(terminAntwort(anfrage));
+        });
+
+        // Vermittler sieht alle Anfragen zu einem Tier
+        app.get("/api/tiere/{id}/termine", ctx -> {
+
+            rollePruefen(ctx, Rolle.VERMITTLER);
+
+            long tierId = Long.parseLong(ctx.pathParam("id"));
+
+            ctx.json(
+                    terminanfrageRepository.findenNachTier(tierId).stream()
+                            .map(App::terminAntwort)
+                            .toList()
+            );
+        });
+
+        // Vermittler bestätigt eine Anfrage, das Tier wird reserviert
+        app.post("/api/termine/{id}/bestaetigen", ctx -> {
+
+            rollePruefen(ctx, Rolle.VERMITTLER);
+
+            Terminanfrage anfrage = terminanfrageFinden(ctx);
+
+            terminVerwaltung.anfrageBestaetigen(anfrage.getId());
+
+            ctx.json(terminAntwort(anfrage));
+        });
+
+        // Vermittler lehnt eine Anfrage ab
+        app.post("/api/termine/{id}/ablehnen", ctx -> {
+
+            rollePruefen(ctx, Rolle.VERMITTLER);
+
+            Terminanfrage anfrage = terminanfrageFinden(ctx);
+
+            anfrage.ablehnen();
+            terminanfrageRepository.speichern(anfrage);
+
+            ctx.json(terminAntwort(anfrage));
+        });
+    }
+
+    // ==========================================
     // HILFSMETHODEN
     // ==========================================
 
@@ -353,6 +446,62 @@ public class App {
         aktion.accept(tier);
 
         ctx.json(tier);
+    }
+
+    // Prüft, ob ein angemeldeter Nutzer die passende Rolle hat
+    private static Nutzer rollePruefen(Context ctx, Rolle rolle) {
+
+        Nutzer nutzer = angemeldetenNutzerPruefen(ctx);
+
+        if (nutzer.getRolle() != rolle) {
+            throw new ForbiddenResponse(
+                    "Diese Aktion ist für deine Rolle nicht erlaubt."
+            );
+        }
+
+        return nutzer;
+    }
+
+    // Sucht die Terminanfrage zur ID aus dem Pfad
+    private static Terminanfrage terminanfrageFinden(Context ctx) {
+
+        long id = Long.parseLong(ctx.pathParam("id"));
+
+        Terminanfrage anfrage = terminanfrageRepository.finden(id);
+
+        if (anfrage == null) {
+            throw new NotFoundResponse("Terminanfrage nicht gefunden.");
+        }
+
+        return anfrage;
+    }
+
+    // Wandelt den Text aus dem Formular (z. B. "2026-12-10T14:00") in ein Datum um
+    private static LocalDateTime wunschterminLesen(String text) {
+
+        if (text == null || text.isBlank()) {
+            return null; // Die Terminanfrage meldet dann den Fehler
+        }
+
+        try {
+            return LocalDateTime.parse(text);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException(
+                    "Der Wunschtermin hat kein gültiges Format."
+            );
+        }
+    }
+
+    // Nur die nötigen Daten der Anfrage an das Frontend senden
+    private static TerminAntwort terminAntwort(Terminanfrage anfrage) {
+
+        return new TerminAntwort(
+                anfrage.getId(),
+                anfrage.getTierId(),
+                anfrage.getNutzerId(),
+                anfrage.getWunschtermin().toString(),
+                anfrage.getStatus()
+        );
     }
 
     // Beispieldaten für die Tierverwaltung
