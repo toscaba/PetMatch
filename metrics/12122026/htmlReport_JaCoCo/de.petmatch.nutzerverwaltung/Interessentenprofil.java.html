@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Interessentenprofil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">Interessentenprofil.java</span></div><h1>Interessentenprofil.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+public class Interessentenprofil {
+
+    private final String ueberMich;
+    private final String wohnort;
+    private final String wohnsituation;
+
+    public Interessentenprofil(String ueberMich,
+                               String wohnort,
+<span class="fc" id="L11">                               String wohnsituation) {</span>
+
+<span class="fc" id="L13">        pruefeEingaben(wohnort, wohnsituation);</span>
+
+<span class="fc" id="L15">        this.ueberMich = ueberMich;</span>
+<span class="fc" id="L16">        this.wohnort = wohnort;</span>
+<span class="fc" id="L17">        this.wohnsituation = wohnsituation;</span>
+<span class="fc" id="L18">    }</span>
+
+    private void pruefeEingaben(String wohnort,
+                                String wohnsituation) {
+
+<span class="fc bfc" id="L23" title="All 4 branches covered.">        if (wohnort == null || wohnort.isBlank()) {</span>
+<span class="fc" id="L24">            throw new IllegalArgumentException(</span>
+                    &quot;Der Wohnort darf nicht leer sein.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L29" title="All 4 branches covered.">        if (wohnsituation == null || wohnsituation.isBlank()) {</span>
+<span class="fc" id="L30">            throw new IllegalArgumentException(</span>
+                    &quot;Die Wohnsituation darf nicht leer sein.&quot;
+            );
+        }
+<span class="fc" id="L34">    }</span>
+
+    public String getUeberMich() {
+<span class="fc" id="L37">        return ueberMich;</span>
+    }
+
+    public String getWohnort() {
+<span class="fc" id="L41">        return wohnort;</span>
+    }
+
+    public String getWohnsituation() {
+<span class="fc" id="L45">        return wohnsituation;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

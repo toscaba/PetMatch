@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Sitzungsverwaltung.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">Sitzungsverwaltung.java</span></div><h1>Sitzungsverwaltung.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.Map;
+import java.util.HashMap;
+
+<span class="fc" id="L8">public class Sitzungsverwaltung {</span>
+
+<span class="fc" id="L10">    private static final SecureRandom RANDOM = new SecureRandom();</span>
+
+<span class="fc" id="L12">    private final Map&lt;String, Long&gt; sitzungen = new HashMap&lt;&gt;();</span>
+
+    public synchronized String sitzungErstellen(Long nutzerId) {
+
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        if (nutzerId == null) {</span>
+<span class="fc" id="L17">            throw new IllegalArgumentException(</span>
+                    &quot;Eine Nutzer-ID ist erforderlich.&quot;
+            );
+        }
+
+        String token;
+
+        do {
+<span class="fc" id="L25">            token = tokenErzeugen();</span>
+<span class="pc bpc" id="L26" title="1 of 2 branches missed.">        } while (sitzungen.containsKey(token));</span>
+
+<span class="fc" id="L28">        sitzungen.put(token, nutzerId);</span>
+
+<span class="fc" id="L30">        return token;</span>
+    }
+
+    public synchronized Long nutzerErmitteln(String token) {
+
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (token == null) {</span>
+<span class="fc" id="L36">            return null;</span>
+        }
+
+<span class="fc" id="L39">        return sitzungen.get(token);</span>
+    }
+
+    public synchronized void sitzungBeenden(String token) {
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (token != null) {</span>
+<span class="fc" id="L45">            sitzungen.remove(token);</span>
+        }
+<span class="fc" id="L47">    }</span>
+
+    private String tokenErzeugen() {
+
+<span class="fc" id="L51">        byte[] zufallswerte = new byte[32];</span>
+
+<span class="fc" id="L53">        RANDOM.nextBytes(zufallswerte);</span>
+
+<span class="fc" id="L55">        return Base64.getUrlEncoder()</span>
+<span class="fc" id="L56">                .withoutPadding()</span>
+<span class="fc" id="L57">                .encodeToString(zufallswerte);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

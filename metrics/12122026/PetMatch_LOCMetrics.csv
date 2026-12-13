@@ -1,0 +1,348 @@
+Lines of code metrics,So., 13 Dez. 2026 01:24:45 MEZ
+Method,CLOC,JLOC,LOC,NCLOC,RLOC
+"de.petmatch.App.aktion(Context, Consumer<Tier>)",1,0,13,12,"2,97%"
+de.petmatch.App.angemeldetenNutzerPruefen(Context),1,0,13,12,"2,97%"
+de.petmatch.App.beispieldatenAnlegen(),4,0,48,44,"10,96%"
+de.petmatch.App.main(String[]),1,0,17,16,"3,88%"
+de.petmatch.App.nutzerAntwort(Nutzer),1,0,11,10,"2,51%"
+de.petmatch.App.nutzerRoutenRegistrieren(Javalin),7,0,95,88,"21,69%"
+"de.petmatch.App.rollePruefen(Context, Rolle)",1,0,10,9,"2,28%"
+de.petmatch.App.terminAntwort(Terminanfrage),1,0,15,14,"3,42%"
+de.petmatch.App.terminRoutenRegistrieren(Javalin),7,0,62,55,"14,16%"
+de.petmatch.App.terminanfrageFinden(Context),1,0,9,8,"2,05%"
+de.petmatch.App.tierRoutenRegistrieren(Javalin),1,0,36,35,"8,22%"
+de.petmatch.App.tokenErmitteln(Context),1,0,9,8,"2,05%"
+de.petmatch.App.wunschterminLesen(String),2,0,13,12,"2,97%"
+de.petmatch.AppTest.shouldAnswerWithTrue(),3,3,7,4,"58,33%"
+"de.petmatch.nutzerverwaltung.Interessentenprofil.Interessentenprofil(String, String, String)",0,0,8,8,"22,86%"
+de.petmatch.nutzerverwaltung.Interessentenprofil.getUeberMich(),0,0,3,3,"8,57%"
+de.petmatch.nutzerverwaltung.Interessentenprofil.getWohnort(),0,0,3,3,"8,57%"
+de.petmatch.nutzerverwaltung.Interessentenprofil.getWohnsituation(),0,0,3,3,"8,57%"
+"de.petmatch.nutzerverwaltung.Interessentenprofil.pruefeEingaben(String, String)",0,0,13,13,"37,14%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.fehlendeWohnsituationWirdAbgelehnt(),0,0,11,11,"14,67%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.fehlenderWohnortWirdAbgelehnt(),0,0,11,11,"14,67%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.gueltigesProfilKannErstelltWerden(),0,0,20,20,"26,67%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.leereWohnsituationWirdAbgelehnt(),0,0,11,11,"14,67%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.leererWohnortWirdAbgelehnt(),0,0,11,11,"14,67%"
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.profilOhneBeschreibungKannErstelltWerden(),0,0,9,9,"12,00%"
+"de.petmatch.nutzerverwaltung.Nutzer.Nutzer(Long, String, String, String, Rolle)",0,0,13,13,"9,03%"
+"de.petmatch.nutzerverwaltung.Nutzer.datenAendern(String, String)",0,0,5,5,"3,47%"
+de.petmatch.nutzerverwaltung.Nutzer.getEmail(),0,0,3,3,"2,08%"
+de.petmatch.nutzerverwaltung.Nutzer.getId(),0,0,3,3,"2,08%"
+de.petmatch.nutzerverwaltung.Nutzer.getInteressentenprofil(),0,0,3,3,"2,08%"
+de.petmatch.nutzerverwaltung.Nutzer.getName(),0,0,3,3,"2,08%"
+de.petmatch.nutzerverwaltung.Nutzer.getRolle(),0,0,3,3,"2,08%"
+de.petmatch.nutzerverwaltung.Nutzer.getVermittlerprofil(),0,0,3,3,"2,08%"
+"de.petmatch.nutzerverwaltung.Nutzer.interessentenprofilBearbeiten(String, String, String)",0,0,15,15,"10,42%"
+"de.petmatch.nutzerverwaltung.Nutzer.interessentenprofilErstellen(String, String, String)",0,0,20,20,"13,89%"
+de.petmatch.nutzerverwaltung.Nutzer.passwortPruefen(String),0,0,3,3,"2,08%"
+"de.petmatch.nutzerverwaltung.Nutzer.pruefeEingaben(String, String, String, Rolle)",0,0,17,17,"11,81%"
+"de.petmatch.nutzerverwaltung.Nutzer.pruefeNutzerdaten(String, String)",0,0,13,13,"9,03%"
+"de.petmatch.nutzerverwaltung.Nutzer.vermittlerprofilBearbeiten(boolean, String)",0,0,13,13,"9,03%"
+"de.petmatch.nutzerverwaltung.Nutzer.vermittlerprofilErstellen(boolean, String)",0,0,18,18,"12,50%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.angemeldeterNutzerKannDatenAendern(),0,0,24,24,"14,81%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.bereitsVergebeneEmailWirdAbgelehnt(),0,0,28,28,"17,28%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.datenaenderungOhneAnmeldungWirdAbgelehnt(),0,0,11,11,"6,79%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.interessentDarfKeinVermittlerprofilBearbeiten(),0,0,20,20,"12,35%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.interessentKannProfilAnlegenUndBearbeiten(),0,0,35,35,"21,60%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.profilbearbeitungOhneAnmeldungWirdAbgelehnt(),0,0,17,17,"10,49%"
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.vermittlerKannProfilAnlegenUndBearbeiten(),0,0,25,25,"15,43%"
+de.petmatch.nutzerverwaltung.NutzerRepository.alle(),0,0,3,3,"4,69%"
+"de.petmatch.nutzerverwaltung.NutzerRepository.datenAendern(Long, String, String)",0,0,19,19,"29,69%"
+de.petmatch.nutzerverwaltung.NutzerRepository.finden(Long),0,0,3,3,"4,69%"
+de.petmatch.nutzerverwaltung.NutzerRepository.findenNachEmail(String),0,0,11,11,"17,19%"
+de.petmatch.nutzerverwaltung.NutzerRepository.naechsteId(),0,0,6,6,"9,38%"
+de.petmatch.nutzerverwaltung.NutzerRepository.speichern(Nutzer),0,0,18,18,"28,12%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.alleNutzerKoennenAbgerufenWerden(),0,0,23,23,"10,27%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.bereitsBelegteIdWirdUebersprungen(),0,0,13,13,"5,80%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteEmailMitAndererSchreibweiseWirdAbgelehnt(),0,0,24,24,"10,71%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteEmailWirdAbgelehnt(),0,0,24,24,"10,71%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteIdWirdAbgelehnt(),0,0,24,24,"10,71%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.emailSucheIgnoriertGrossKleinschreibung(),0,0,16,16,"7,14%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.fehlendeEmailBeiSucheLiefertNull(),0,0,5,5,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.fehlenderNutzerWirdAbgelehnt(),0,0,9,9,"4,02%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.idsWerdenFortlaufendVergeben(),0,0,7,7,"3,12%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.neuesRepositoryIstLeer(),0,0,5,5,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerKannAnhandEmailGefundenWerden(),0,0,16,16,"7,14%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerKannGespeichertWerden(),0,0,13,13,"5,80%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerOhneIdWirdAbgelehnt(),0,0,16,16,"7,14%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.unbekannteEmailLiefertNull(),0,0,7,7,"3,12%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.unbekannteIdLiefertNull(),0,0,5,5,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.zurueckgegebeneListeVeraendertRepositoryNicht(),0,0,15,15,"6,70%"
+de.petmatch.nutzerverwaltung.NutzerTest.emailKannGeaendertWerden(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.falschesPasswortWirdAbgelehnt(),0,0,8,8,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerTest.fehlendeRolleWirdAbgelehnt(),0,0,9,9,"2,51%"
+de.petmatch.nutzerverwaltung.NutzerTest.fehlendesPasswortWirdAbgelehnt(),0,0,8,8,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerTest.gueltigerNutzerKannErstelltWerden(),0,0,14,14,"3,90%"
+de.petmatch.nutzerverwaltung.NutzerTest.interessentDarfKeinVermittlerprofilErstellen(),0,0,15,15,"4,18%"
+de.petmatch.nutzerverwaltung.NutzerTest.interessentKannInteressentenprofilErstellen(),0,0,21,21,"5,85%"
+de.petmatch.nutzerverwaltung.NutzerTest.korrektesPasswortWirdErkannt(),0,0,8,8,"2,23%"
+de.petmatch.nutzerverwaltung.NutzerTest.leereEmailWirdAbgelehnt(),0,0,9,9,"2,51%"
+de.petmatch.nutzerverwaltung.NutzerTest.leererNameWirdAbgelehnt(),0,0,9,9,"2,51%"
+de.petmatch.nutzerverwaltung.NutzerTest.leererNeuerNameWirdAbgelehnt(),0,0,13,13,"3,62%"
+de.petmatch.nutzerverwaltung.NutzerTest.nameKannGeaendertWerden(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.nameUndEmailKoennenGemeinsamGeaendertWerden(),0,0,12,12,"3,34%"
+de.petmatch.nutzerverwaltung.NutzerTest.neuerNutzerBesitztNochKeinProfil(),0,0,12,12,"3,34%"
+de.petmatch.nutzerverwaltung.NutzerTest.nutzerIdBleibtBeiDatenaenderungErhalten(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.passwortBleibtBeiDatenaenderungErhalten(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.rolleBleibtBeiDatenaenderungErhalten(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeDatenaenderungErhaeltBisherigeDaten(),0,0,15,15,"4,18%"
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeEmailWirdAbgelehnt(),0,0,9,9,"2,51%"
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeNeueEmailWirdAbgelehnt(),0,0,13,13,"3,62%"
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigesProfilWirdNichtGespeichert(),0,0,19,19,"5,29%"
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerDarfKeinInteressentenprofilErstellen(),0,0,19,19,"5,29%"
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerKannErstelltWerden(),0,0,11,11,"3,06%"
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerKannVermittlerprofilErstellen(),0,0,17,17,"4,74%"
+de.petmatch.nutzerverwaltung.NutzerTest.zuKurzesPasswortWirdAbgelehnt(),0,0,9,9,"2,51%"
+de.petmatch.nutzerverwaltung.NutzerTest.zweitesInteressentenprofilWirdAbgelehnt(),0,0,27,27,"7,52%"
+de.petmatch.nutzerverwaltung.NutzerTest.zweitesVermittlerprofilWirdAbgelehnt(),0,0,25,25,"6,96%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.NutzerVerwaltung(NutzerRepository),0,0,4,4,"4,21%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.abmelden(String),0,0,3,3,"3,16%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.angemeldetenNutzerErmitteln(String),0,0,7,7,"7,37%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.angemeldetenNutzerPruefen(String),0,0,9,9,"9,47%"
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.anmelden(String, String)",0,0,17,17,"17,89%"
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.datenAendern(String, String, String)",0,0,12,12,"12,63%"
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.interessentenprofilBearbeiten(String, String, String, String)",0,0,13,13,"13,68%"
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.registrieren(String, String, String, Rolle)",0,0,15,15,"15,79%"
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.vermittlerprofilBearbeiten(String, boolean, String)",0,0,11,11,"11,58%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.abmeldungOhneTokenVerursachtKeinenFehler(),0,0,8,8,"2,05%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.angemeldeterNutzerKannErmitteltWerden(),0,0,19,19,"4,86%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungIgnoriertGrossKleinschreibungDerEmail(),0,0,16,16,"4,09%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitFalschemPasswortWirdAbgelehnt(),0,0,18,18,"4,60%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitLeeremPasswortWirdAbgelehnt(),0,0,15,15,"3,84%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitLeererEmailWirdAbgelehnt(),0,0,9,9,"2,30%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitUnbekannterEmailWirdAbgelehnt(),0,0,12,12,"3,07%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungOhneEmailWirdAbgelehnt(),0,0,9,9,"2,30%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungOhnePasswortWirdAbgelehnt(),0,0,15,15,"3,84%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.doppelteRegistrierungWirdAbgelehnt(),0,0,21,21,"5,37%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.fehlendesTokenLiefertKeinenNutzer(),0,0,8,8,"2,05%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.interessentKannSichRegistrieren(),0,0,16,16,"4,09%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.mehrereAnmeldungenSindUnabhaengig(),0,0,34,34,"8,70%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.nutzerKannSichAbmelden(),0,0,19,19,"4,86%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.nutzerKannSichNachAbmeldungErneutAnmelden(),0,0,28,28,"7,16%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierteNutzerErhaltenUnterschiedlicheIds(),0,0,19,19,"4,86%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierterNutzerKannSichAnmelden(),0,0,17,17,"4,35%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierterNutzerWirdGespeichert(),0,0,13,13,"3,32%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registriertesPasswortKannGeprueftWerden(),0,0,13,13,"3,32%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierungMitUngueltigerEmailWirdAbgelehnt(),0,0,15,15,"3,84%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierungMitZuKurzemPasswortWirdAbgelehnt(),0,0,15,15,"3,84%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.ungueltigeZugangsdatenErzeugenGleicheFehlermeldung(),0,0,27,27,"6,91%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.ungueltigesTokenLiefertKeinenNutzer(),0,0,10,10,"2,56%"
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.vermittlerKannSichRegistrieren(),0,0,13,13,"3,32%"
+de.petmatch.nutzerverwaltung.PasswortHasher.PasswortHasher(),0,0,2,2,"2,86%"
+"de.petmatch.nutzerverwaltung.PasswortHasher.berechneHash(String, byte[])",0,0,20,20,"28,57%"
+de.petmatch.nutzerverwaltung.PasswortHasher.hashen(String),0,0,15,15,"21,43%"
+"de.petmatch.nutzerverwaltung.PasswortHasher.pruefen(String, String)",0,0,24,24,"34,29%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.beschaedigterHashWirdAbgelehnt(),0,0,10,10,"14,49%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.falschesPasswortWirdNichtVerifiziert(),0,0,7,7,"10,14%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.fehlenderHashWirdAbgelehnt(),0,0,6,6,"8,70%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.gleichePasswoerterErzeugenUnterschiedlicheHashes(),0,0,7,7,"10,14%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.korrektesPasswortWirdVerifiziert(),0,0,7,7,"10,14%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.nullPasswortKannNichtGehashtWerden(),0,0,7,7,"10,14%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.nullPasswortWirdAbgelehnt(),0,0,7,7,"10,14%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.passwortWirdNichtImKlartextGespeichert(),0,0,8,8,"11,59%"
+de.petmatch.nutzerverwaltung.PasswortHasherTest.ungueltigerHashWirdAbgelehnt(),0,0,8,8,"11,59%"
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.nutzerErmitteln(String),0,0,6,6,"17,14%"
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.sitzungBeenden(String),0,0,5,5,"14,29%"
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.sitzungErstellen(Long),0,0,13,13,"37,14%"
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.tokenErzeugen(),0,0,7,7,"20,00%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.abmeldungBeeinflusstAndereSitzungenNicht(),0,0,9,9,"12,33%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.fehlendeNutzerIdWirdAbgelehnt(),0,0,8,8,"10,96%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.fehlendesTokenLiefertNull(),0,0,5,5,"6,85%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.mehrereNutzerKoennenSitzungenBesitzen(),0,0,8,8,"10,96%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungIstNutzerZugeordnet(),0,0,6,6,"8,22%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungKannBeendetWerden(),0,0,7,7,"9,59%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungKannErstelltWerden(),0,0,7,7,"9,59%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungstokensSindEindeutig(),0,0,7,7,"9,59%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.unbekannteSitzungKannFehlerfreiBeendetWerden(),0,0,7,7,"9,59%"
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.unbekanntesTokenLiefertNull(),0,0,7,7,"9,59%"
+"de.petmatch.nutzerverwaltung.Vermittlerprofil.Vermittlerprofil(boolean, String)",0,0,6,6,"24,00%"
+de.petmatch.nutzerverwaltung.Vermittlerprofil.getTierheimName(),0,0,3,3,"12,00%"
+de.petmatch.nutzerverwaltung.Vermittlerprofil.isTierheim(),0,0,3,3,"12,00%"
+"de.petmatch.nutzerverwaltung.Vermittlerprofil.pruefeEingaben(boolean, String)",0,0,9,9,"36,00%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.privaterVermittlerMitLeeremTierheimnamenIstGueltig(),0,0,8,8,"16,33%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.privatesVermittlerprofilKannErstelltWerden(),0,0,9,9,"18,37%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimMitLeeremNamenWirdAbgelehnt(),0,0,7,7,"14,29%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimOhneNamenWirdAbgelehnt(),0,0,7,7,"14,29%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimnameNurAusLeerzeichenWirdAbgelehnt(),0,0,7,7,"14,29%"
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimprofilKannErstelltWerden(),0,0,9,9,"18,37%"
+"de.petmatch.terminvermittlung.TerminVerwaltung.TerminVerwaltung(TerminanfrageRepository, TierRepository)",1,0,6,5,"6,38%"
+de.petmatch.terminvermittlung.TerminVerwaltung.anfrageBestaetigen(long),4,0,17,13,"18,09%"
+"de.petmatch.terminvermittlung.TerminVerwaltung.anfrageStellen(Long, Long, LocalDateTime)",2,0,21,19,"22,34%"
+"de.petmatch.terminvermittlung.TerminVerwaltung.anfrageZurueckziehen(long, Long)",2,0,13,11,"13,83%"
+de.petmatch.terminvermittlung.TerminVerwaltung.findeAnfrage(long),1,0,10,9,"10,64%"
+de.petmatch.terminvermittlung.TerminVerwaltung.findeTier(Long),1,0,10,9,"10,64%"
+"de.petmatch.terminvermittlung.TerminVerwaltung.hatOffeneAnfrage(Long, Long)",1,0,8,7,"8,51%"
+de.petmatch.terminvermittlung.TerminVerwaltung.meineAnfragen(Long),1,0,4,3,"4,26%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.abgelehnteAnfrageReserviertDasTierNicht(),1,0,10,9,"7,41%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerAnderesTierIstMoeglich(),1,0,9,8,"6,67%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerReserviertesTierWirdAbgelehnt(),1,0,8,7,"5,93%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerUnbekanntesTierWirdAbgelehnt(),1,0,7,6,"5,19%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageKannGestelltWerden(),1,0,7,6,"5,19%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.bestaetigteAnfrageKannNichtZurueckgezogenWerden(),1,0,9,8,"6,67%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.bestaetigungReserviertDasTier(),1,0,8,7,"5,93%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.eigeneAnfrageKannZurueckgezogenWerden(),1,0,7,6,"5,19%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.fremdeAnfrageKannNichtZurueckgezogenWerden(),1,0,9,8,"6,67%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.meineAnfragenLiefertNurEigeneAnfragen(),1,0,7,6,"5,19%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.nachAblehnungIstNeueAnfrageMoeglich(),1,0,9,8,"6,67%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.unbekannteAnfrageKannNichtBestaetigtWerden(),1,0,7,6,"5,19%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.vorbereiten(),1,0,9,8,"6,67%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.zweiteAnfrageFuerReserviertesTierKannNichtBestaetigtWerden(),1,0,11,10,"8,15%"
+de.petmatch.terminvermittlung.TerminVerwaltungTest.zweiteOffeneAnfrageFuerDasselbeTierWirdAbgelehnt(),1,0,9,8,"6,67%"
+"de.petmatch.terminvermittlung.Terminanfrage.Terminanfrage(Long, Long, Long, LocalDateTime)",2,0,11,9,"14,47%"
+de.petmatch.terminvermittlung.Terminanfrage.ablehnen(),1,0,9,8,"11,84%"
+de.petmatch.terminvermittlung.Terminanfrage.bestaetigen(),1,0,9,8,"11,84%"
+de.petmatch.terminvermittlung.Terminanfrage.getId(),1,0,4,3,"5,26%"
+de.petmatch.terminvermittlung.Terminanfrage.getNutzerId(),0,0,3,3,"3,95%"
+de.petmatch.terminvermittlung.Terminanfrage.getStatus(),0,0,3,3,"3,95%"
+de.petmatch.terminvermittlung.Terminanfrage.getTierId(),0,0,3,3,"3,95%"
+de.petmatch.terminvermittlung.Terminanfrage.getWunschtermin(),0,0,3,3,"3,95%"
+de.petmatch.terminvermittlung.Terminanfrage.pruefeWunschtermin(LocalDateTime),1,0,13,12,"17,11%"
+de.petmatch.terminvermittlung.Terminanfrage.zurueckziehen(),2,0,10,8,"13,16%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.alle(),0,0,3,3,"6,12%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.finden(long),1,0,4,3,"8,16%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.findenNachNutzer(Long),1,0,10,9,"20,41%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.findenNachTier(Long),1,0,10,9,"20,41%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.naechsteId(),0,0,3,3,"6,12%"
+de.petmatch.terminvermittlung.TerminanfrageRepository.speichern(Terminanfrage),1,0,14,13,"28,57%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.alleAnfragenKoennenAbgerufenWerden(),1,0,12,11,"12,37%"
+"de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrage(Long, Long, Long)",1,0,4,3,"4,12%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrageKannGespeichertWerden(),1,0,8,7,"8,25%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrageOhneIdWirdAbgelehnt(),1,0,10,9,"10,31%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfragenKoennenNachNutzerGefundenWerden(),1,0,11,10,"11,34%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfragenKoennenNachTierGefundenWerden(),1,0,13,12,"13,40%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.fehlendeAnfrageWirdAbgelehnt(),1,0,8,7,"8,25%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.idsWerdenFortlaufendVergeben(),1,0,8,7,"8,25%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.neuesRepositoryIstLeer(),1,0,6,5,"6,19%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.unbekannteIdLiefertNull(),1,0,6,5,"6,19%"
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.zurueckgegebeneListeVeraendertRepositoryNicht(),1,0,8,7,"8,25%"
+de.petmatch.terminvermittlung.TerminanfrageTest.neueAnfrage(),1,0,4,3,"4,82%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testAblehnen(),1,0,7,6,"8,43%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testAnfangsstatus(),1,0,6,5,"7,23%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testBestaetigen(),1,0,7,6,"8,43%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testBestaetigenNachAblehnung(),1,0,8,7,"9,64%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testDoppelteBestaetigung(),1,0,7,6,"8,43%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testTerminanfrageErstellen(),1,0,9,8,"10,84%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testWunschterminInVergangenheit(),1,0,8,7,"9,64%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testWunschterminNull(),1,0,7,6,"8,43%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testZurueckziehen(),1,0,7,6,"8,43%"
+de.petmatch.terminvermittlung.TerminanfrageTest.testZurueckziehenNachBestaetigung(),2,0,9,7,"10,84%"
+"de.petmatch.tierverwaltung.Tier.Tier(Long, Long, String, String, String, int, String, ...)",3,0,17,14,"13,82%"
+de.petmatch.tierverwaltung.Tier.adoptieren(),1,0,9,8,"7,32%"
+"de.petmatch.tierverwaltung.Tier.aendern(String, String, String, int, String, String)",1,0,11,10,"8,94%"
+de.petmatch.tierverwaltung.Tier.freigeben(),2,0,10,8,"8,13%"
+de.petmatch.tierverwaltung.Tier.getAlter(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getCharakter(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getFoto(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getId(),1,0,4,3,"3,25%"
+de.petmatch.tierverwaltung.Tier.getName(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getNutzerId(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getRasse(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getStatus(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.getTierart(),0,0,3,3,"2,44%"
+de.petmatch.tierverwaltung.Tier.loeschen(),1,0,9,8,"7,32%"
+"de.petmatch.tierverwaltung.Tier.pruefeEingaben(String, String, int)",1,0,18,17,"14,63%"
+de.petmatch.tierverwaltung.Tier.reservieren(),1,0,9,8,"7,32%"
+de.petmatch.tierverwaltung.TierRepository.alle(),0,0,3,3,"16,67%"
+de.petmatch.tierverwaltung.TierRepository.finden(long),1,0,4,3,"22,22%"
+de.petmatch.tierverwaltung.TierRepository.naechsteId(),0,0,3,3,"16,67%"
+de.petmatch.tierverwaltung.TierRepository.speichern(Tier),0,0,3,3,"16,67%"
+de.petmatch.tierverwaltung.TierTest.neuesTier(),1,0,7,6,"2,67%"
+de.petmatch.tierverwaltung.TierTest.testAdoptionOhneReservierung(),5,0,17,12,"6,49%"
+de.petmatch.tierverwaltung.TierTest.testAlterNull(),1,0,9,8,"3,44%"
+de.petmatch.tierverwaltung.TierTest.testAnfangsstatus(),1,0,9,8,"3,44%"
+de.petmatch.tierverwaltung.TierTest.testDoppelteReservierung(),5,0,17,12,"6,49%"
+de.petmatch.tierverwaltung.TierTest.testFreigebenOhneReservierung(),5,0,17,12,"6,49%"
+de.petmatch.tierverwaltung.TierTest.testGeloeschtesTier(),2,0,10,8,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testLeereTierart(),1,0,10,9,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testLeererName(),1,0,10,9,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testNameNull(),1,0,10,9,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testNegativesAlter(),1,0,10,9,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testTierAdoptieren(),4,0,17,13,"6,49%"
+de.petmatch.tierverwaltung.TierTest.testTierAendern(),2,0,14,12,"5,34%"
+de.petmatch.tierverwaltung.TierTest.testTierAendernUngueltig(),2,0,11,9,"4,20%"
+de.petmatch.tierverwaltung.TierTest.testTierErstellen(),1,0,16,15,"6,11%"
+de.petmatch.tierverwaltung.TierTest.testTierFreigeben(),5,0,16,11,"6,11%"
+de.petmatch.tierverwaltung.TierTest.testTierLoeschen(),1,0,16,15,"6,11%"
+de.petmatch.tierverwaltung.TierTest.testTierReservieren(),1,0,10,9,"3,82%"
+de.petmatch.tierverwaltung.TierTest.testTierartNull(),1,0,12,11,"4,58%"
+de.petmatch.tierverwaltung.TierTest.testVermitteltesTier(),3,0,13,10,"4,96%"
+de.petmatch.tierverwaltung.TierTest.testVermittlerZuordnung(),1,0,9,8,"3,44%"
+de.petmatch.tierverwaltung.TierVerwaltung.TierVerwaltung(List<Tier>),1,0,4,3,"25,00%"
+de.petmatch.tierverwaltung.TierVerwaltung.getVerfuegbareTiere(),1,0,8,7,"50,00%"
+de.petmatch.tierverwaltung.TierVerwaltungTest.testAlleTiereReserviert(),4,0,22,18,"22,92%"
+de.petmatch.tierverwaltung.TierVerwaltungTest.testLeereTierverwaltung(),2,0,10,8,"10,42%"
+de.petmatch.tierverwaltung.TierVerwaltungTest.testVerfuegbareTiereFiltern(),8,0,33,25,"34,38%"
+de.petmatch.tierverwaltung.TierVerwaltungTest.testVermittelteUndGeloeschteTiere(),4,0,29,25,"30,21%"
+
+Class,CLOC,JLOC,LOC
+de.petmatch.App,43,0,377
+de.petmatch.App.AnmeldeDaten,1,0,5
+de.petmatch.App.InteressentenprofilDaten,1,0,6
+de.petmatch.App.NutzerAntwort,1,0,9
+de.petmatch.App.NutzerDaten,1,0,5
+de.petmatch.App.RegistrierungsDaten,1,0,7
+de.petmatch.App.TerminAntwort,1,0,11
+de.petmatch.App.TerminDaten,1,0,5
+de.petmatch.App.TierDaten,1,0,8
+de.petmatch.App.VermittlerprofilDaten,1,0,5
+de.petmatch.AppTest,6,6,12
+de.petmatch.nutzerverwaltung.Interessentenprofil,0,0,35
+de.petmatch.nutzerverwaltung.InteressentenprofilTest,0,0,75
+de.petmatch.nutzerverwaltung.Nutzer,0,0,144
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest,0,0,162
+de.petmatch.nutzerverwaltung.NutzerRepository,0,0,64
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest,0,0,224
+de.petmatch.nutzerverwaltung.NutzerTest,0,0,359
+de.petmatch.nutzerverwaltung.NutzerVerwaltung,0,0,95
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest,0,0,391
+de.petmatch.nutzerverwaltung.PasswortHasher,0,0,70
+de.petmatch.nutzerverwaltung.PasswortHasherTest,0,0,69
+de.petmatch.nutzerverwaltung.Rolle,0,0,4
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung,0,0,35
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest,0,0,73
+de.petmatch.nutzerverwaltung.Vermittlerprofil,0,0,25
+de.petmatch.nutzerverwaltung.VermittlerprofilTest,0,0,49
+de.petmatch.terminvermittlung.TerminStatus,1,0,7
+de.petmatch.terminvermittlung.TerminVerwaltung,14,0,94
+de.petmatch.terminvermittlung.TerminVerwaltungTest,15,0,135
+de.petmatch.terminvermittlung.Terminanfrage,9,0,76
+de.petmatch.terminvermittlung.TerminanfrageRepository,5,0,49
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest,11,0,97
+de.petmatch.terminvermittlung.TerminanfrageTest,13,0,83
+de.petmatch.tierverwaltung.Tier,12,0,123
+de.petmatch.tierverwaltung.TierRepository,2,0,18
+de.petmatch.tierverwaltung.TierStatus,1,0,7
+de.petmatch.tierverwaltung.TierTest,45,0,262
+de.petmatch.tierverwaltung.TierVerwaltung,3,0,16
+de.petmatch.tierverwaltung.TierVerwaltungTest,18,0,96
+
+Package,CLOC,CLOC(rec),JLOC,JLOC(rec),LOC,LOC(rec),LOCp,LOCp(rec),LOCt,LOCt(rec),NCLOC,NCLOCp,NCLOCp(rec),NCLOCt,NCLOCt(rec)
+,n/a,274,n/a,6,n/a,4 401,n/a,2 263,n/a,2 138,n/a,n/a,2 107,n/a,2 036
+de,n/a,201,n/a,6,n/a,3 508,n/a,1 370,n/a,2 138,n/a,n/a,1 272,n/a,2 036
+de.petmatch,0,201,6,6,474,3 508,459,1 370,15,2 138,423,408,1 272,15,2 036
+de.petmatch.nutzerverwaltung,0,0,0,0,1 921,1 921,495,495,1 426,1 426,1 921,495,495,1 426,1 426
+de.petmatch.terminvermittlung,0,68,0,0,575,575,243,243,332,332,507,214,214,293,293
+de.petmatch.tierverwaltung,0,81,0,0,538,538,173,173,365,365,457,155,155,302,302
+public,0,73,n/a,n/a,893,893,893,893,0,0,835,835,835,0,n/a
+
+Module,JLOC,L(CSS),L(Groovy),L(HTML),L(J),L(JS),L(KT),L(XML),LOC,LOCp,LOCt,NCLOC,NCLOCp,NCLOCt
+petmatch,6,216,0,147,3 508,530,0,114,4 515,2 263,2 138,4 251,2 107,2 030
+
+FileType,LOC,NCLOC
+.gitignore (GitIgnore),10,10
+CSV/TSV data,125,125
+Cascading style sheet,636,619
+Files supported via TextMate bundles,0,0
+HTML,2 256,2 229
+JSON,24,24
+Java,3 508,3 302
+JavaScript,3 634,2 707
+Markdown,169,169
+Maven project configuration,0,0
+XML,114,114
+YAML,27,27
+
+Project,CLOC,JLOC,L(CSS),L(Groovy),L(HTML),L(J),L(JS),L(KT),L(XML),LOC,LOCp,LOCt,NCLOC,NCLOCp,NCLOCt
+project,1 272,6,636,0,2 256,3 508,3 634,0,114,10 503,2 263,2 138,9 326,2 107,2 030
+

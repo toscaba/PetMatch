@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NutzerProfilverwaltungTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">NutzerProfilverwaltungTest.java</span></div><h1>NutzerProfilverwaltungTest.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L6">class NutzerProfilverwaltungTest {</span>
+
+    @Test
+    void angemeldeterNutzerKannDatenAendern() {
+
+<span class="fc" id="L11">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L12">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L14">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L21">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L25">        verwaltung.datenAendern(</span>
+                token, &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L29">        assertEquals(&quot;Max Mueller&quot;, nutzer.getName());</span>
+<span class="fc" id="L30">        assertEquals(&quot;neu@example.com&quot;, nutzer.getEmail());</span>
+
+<span class="fc" id="L32">        assertNull(repository.findenNachEmail(&quot;max@example.com&quot;));</span>
+<span class="fc" id="L33">        assertEquals(nutzer, repository.findenNachEmail(&quot;neu@example.com&quot;));</span>
+
+<span class="fc" id="L35">        assertNotNull(</span>
+<span class="fc" id="L36">                verwaltung.anmelden(&quot;neu@example.com&quot;, &quot;Test1234!&quot;)</span>
+        );
+<span class="fc" id="L38">    }</span>
+
+    @Test
+    void datenaenderungOhneAnmeldungWirdAbgelehnt() {
+
+<span class="fc" id="L43">        NutzerVerwaltung verwaltung =</span>
+                new NutzerVerwaltung(new NutzerRepository());
+
+<span class="fc" id="L46">        assertThrows(</span>
+                SecurityException.class,
+<span class="nc" id="L48">                () -&gt; verwaltung.datenAendern(</span>
+                        null, &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+                )
+        );
+<span class="fc" id="L52">    }</span>
+
+    @Test
+    void bereitsVergebeneEmailWirdAbgelehnt() {
+
+<span class="fc" id="L57">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L58">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L60">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L67">        verwaltung.registrieren(</span>
+                &quot;Anna Musterfrau&quot;,
+                &quot;anna@example.com&quot;,
+                &quot;Test5678!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L74">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L78">        assertThrows(</span>
+                IllegalStateException.class,
+<span class="nc" id="L80">                () -&gt; verwaltung.datenAendern(</span>
+                        token, &quot;Max Mueller&quot;, &quot;ANNA@EXAMPLE.COM&quot;
+                )
+        );
+
+<span class="fc" id="L85">        assertEquals(&quot;Max Mustermann&quot;, nutzer.getName());</span>
+<span class="fc" id="L86">        assertEquals(&quot;max@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L87">    }</span>
+
+    @Test
+    void interessentKannProfilAnlegenUndBearbeiten() {
+
+<span class="fc" id="L92">        NutzerVerwaltung verwaltung =</span>
+                new NutzerVerwaltung(new NutzerRepository());
+
+<span class="fc" id="L95">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L102">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L106">        verwaltung.interessentenprofilBearbeiten(</span>
+                token,
+                &quot;Ich liebe Tiere.&quot;,
+                &quot;Regensburg&quot;,
+                &quot;Wohnung&quot;
+        );
+
+<span class="fc" id="L113">        assertNotNull(nutzer.getInteressentenprofil());</span>
+
+<span class="fc" id="L115">        verwaltung.interessentenprofilBearbeiten(</span>
+                token,
+                &quot;Ich suche eine Katze.&quot;,
+                &quot;Kelheim&quot;,
+                &quot;Haus mit Garten&quot;
+        );
+
+<span class="fc" id="L122">        assertEquals(</span>
+                &quot;Kelheim&quot;,
+<span class="fc" id="L124">                nutzer.getInteressentenprofil().getWohnort()</span>
+        );
+
+<span class="fc" id="L127">        assertEquals(</span>
+                &quot;Haus mit Garten&quot;,
+<span class="fc" id="L129">                nutzer.getInteressentenprofil().getWohnsituation()</span>
+        );
+<span class="fc" id="L131">    }</span>
+
+    @Test
+    void vermittlerKannProfilAnlegenUndBearbeiten() {
+
+<span class="fc" id="L136">        NutzerVerwaltung verwaltung =</span>
+                new NutzerVerwaltung(new NutzerRepository());
+
+<span class="fc" id="L139">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Tierheim&quot;,
+                &quot;tierheim@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.VERMITTLER
+        );
+
+<span class="fc" id="L146">        String token = verwaltung.anmelden(</span>
+                &quot;tierheim@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L150">        verwaltung.vermittlerprofilBearbeiten(</span>
+                token, true, &quot;Tierheim Regensburg&quot;
+        );
+
+<span class="fc" id="L154">        assertNotNull(nutzer.getVermittlerprofil());</span>
+
+<span class="fc" id="L156">        verwaltung.vermittlerprofilBearbeiten(</span>
+                token, true, &quot;Tierheim Kelheim&quot;
+        );
+
+<span class="fc" id="L160">        assertEquals(</span>
+                &quot;Tierheim Kelheim&quot;,
+<span class="fc" id="L162">                nutzer.getVermittlerprofil().getTierheimName()</span>
+        );
+<span class="fc" id="L164">    }</span>
+
+    @Test
+    void interessentDarfKeinVermittlerprofilBearbeiten() {
+
+<span class="fc" id="L169">        NutzerVerwaltung verwaltung =</span>
+                new NutzerVerwaltung(new NutzerRepository());
+
+<span class="fc" id="L172">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L179">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L183">        assertThrows(</span>
+                IllegalStateException.class,
+<span class="nc" id="L185">                () -&gt; verwaltung.vermittlerprofilBearbeiten(</span>
+                        token, true, &quot;Tierheim Regensburg&quot;
+                )
+        );
+<span class="fc" id="L189">    }</span>
+
+    @Test
+    void profilbearbeitungOhneAnmeldungWirdAbgelehnt() {
+
+<span class="fc" id="L194">        NutzerVerwaltung verwaltung =</span>
+                new NutzerVerwaltung(new NutzerRepository());
+
+<span class="fc" id="L197">        assertThrows(</span>
+                SecurityException.class,
+<span class="nc" id="L199">                () -&gt; verwaltung.interessentenprofilBearbeiten(</span>
+                        null, &quot;Tierfreund&quot;, &quot;Regensburg&quot;, &quot;Wohnung&quot;
+                )
+        );
+
+<span class="fc" id="L204">        assertThrows(</span>
+                SecurityException.class,
+<span class="nc" id="L206">                () -&gt; verwaltung.vermittlerprofilBearbeiten(</span>
+                        null, true, &quot;Tierheim Regensburg&quot;
+                )
+        );
+<span class="fc" id="L210">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

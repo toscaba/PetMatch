@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TerminanfrageRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.terminvermittlung</a> &gt; <span class="el_source">TerminanfrageRepository.java</span></div><h1>TerminanfrageRepository.java</h1><pre class="source lang-java linenums">package de.petmatch.terminvermittlung;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+// Speichert Terminanfragen im Arbeitsspeicher.
+<span class="fc" id="L10">public class TerminanfrageRepository {</span>
+
+<span class="fc" id="L12">    private final Map&lt;Long, Terminanfrage&gt; anfragen = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L13">    private long naechsteId = 1;</span>
+
+    public long naechsteId() {
+<span class="fc" id="L16">        return naechsteId++;</span>
+    }
+
+    // Speichert eine neue oder geänderte Anfrage.
+    public void speichern(Terminanfrage anfrage) {
+
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (anfrage == null) {</span>
+<span class="fc" id="L23">            throw new IllegalArgumentException(</span>
+                    &quot;Die Terminanfrage darf nicht fehlen.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (anfrage.getId() == null) {</span>
+<span class="fc" id="L29">            throw new IllegalArgumentException(</span>
+                    &quot;Die Terminanfrage braucht eine ID.&quot;
+            );
+        }
+
+<span class="fc" id="L34">        anfragen.put(anfrage.getId(), anfrage);</span>
+<span class="fc" id="L35">    }</span>
+
+    // Gibt null zurück, wenn es keine Anfrage mit dieser ID gibt.
+    public Terminanfrage finden(long id) {
+<span class="fc" id="L39">        return anfragen.get(id);</span>
+    }
+
+    public List&lt;Terminanfrage&gt; alle() {
+<span class="fc" id="L43">        return new ArrayList&lt;&gt;(anfragen.values());</span>
+    }
+
+    // Alle Anfragen zu einem Tier, z. B. für die Übersicht des Vermittlers.
+    public List&lt;Terminanfrage&gt; findenNachTier(Long tierId) {
+<span class="fc" id="L48">        List&lt;Terminanfrage&gt; ergebnis = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        for (Terminanfrage anfrage : anfragen.values()) {</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">            if (Objects.equals(anfrage.getTierId(), tierId)) {</span>
+<span class="fc" id="L52">                ergebnis.add(anfrage);</span>
+            }
+<span class="fc" id="L54">        }</span>
+
+<span class="fc" id="L56">        return ergebnis;</span>
+    }
+
+    // Alle Anfragen eines Nutzers, z. B. für die Übersicht des Interessenten.
+    public List&lt;Terminanfrage&gt; findenNachNutzer(Long nutzerId) {
+<span class="fc" id="L61">        List&lt;Terminanfrage&gt; ergebnis = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        for (Terminanfrage anfrage : anfragen.values()) {</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (Objects.equals(anfrage.getNutzerId(), nutzerId)) {</span>
+<span class="fc" id="L65">                ergebnis.add(anfrage);</span>
+            }
+<span class="fc" id="L67">        }</span>
+
+<span class="fc" id="L69">        return ergebnis;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

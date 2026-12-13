@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TerminVerwaltung.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.terminvermittlung</a> &gt; <span class="el_source">TerminVerwaltung.java</span></div><h1>TerminVerwaltung.java</h1><pre class="source lang-java linenums">package de.petmatch.terminvermittlung;
+
+import de.petmatch.tierverwaltung.Tier;
+import de.petmatch.tierverwaltung.TierRepository;
+import de.petmatch.tierverwaltung.TierStatus;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.List;
+
+// Steuert Terminanfragen und arbeitet dafür mit der Tierverwaltung zusammen.
+public class TerminVerwaltung {
+
+    private final TerminanfrageRepository anfrageRepository;
+    private final TierRepository tierRepository;
+
+    // Konstruktor: Übernimmt die beiden Aktenschränke
+    public TerminVerwaltung(TerminanfrageRepository anfrageRepository,
+<span class="fc" id="L19">                            TierRepository tierRepository) {</span>
+<span class="fc" id="L20">        this.anfrageRepository = anfrageRepository;</span>
+<span class="fc" id="L21">        this.tierRepository = tierRepository;</span>
+<span class="fc" id="L22">    }</span>
+
+
+    // Stellt eine neue Anfrage, wenn das Tier verfügbar ist
+    // und der Nutzer für dieses Tier noch keine offene Anfrage hat.
+    public Terminanfrage anfrageStellen(Long tierId, Long nutzerId,
+                                        LocalDateTime wunschtermin) {
+
+<span class="fc" id="L30">        Tier tier = findeTier(tierId);</span>
+
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (tier.getStatus() != TierStatus.ZU_VERMITTELN) {</span>
+<span class="fc" id="L33">            throw new IllegalStateException(</span>
+                    &quot;Das Tier ist nicht mehr verfügbar.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (hatOffeneAnfrage(tierId, nutzerId)) {</span>
+<span class="fc" id="L39">            throw new IllegalStateException(</span>
+                    &quot;Für dieses Tier gibt es bereits eine offene Anfrage.&quot;
+            );
+        }
+
+<span class="fc" id="L44">        Terminanfrage anfrage = new Terminanfrage(</span>
+<span class="fc" id="L45">                anfrageRepository.naechsteId(), tierId, nutzerId, wunschtermin</span>
+        );
+<span class="fc" id="L47">        anfrageRepository.speichern(anfrage);</span>
+
+<span class="fc" id="L49">        return anfrage;</span>
+    }
+
+
+    // Bestätigt eine Anfrage und reserviert dabei das Tier.
+    // Event Storming: &quot;Termin bestätigt&quot; -&gt; &quot;Tier reserviert&quot;
+    public void anfrageBestaetigen(long anfrageId) {
+
+<span class="fc" id="L57">        Terminanfrage anfrage = findeAnfrage(anfrageId);</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (anfrage.getStatus() != TerminStatus.ANGEFRAGT) {</span>
+<span class="fc" id="L59">            throw new IllegalStateException(</span>
+                    &quot;Nur offene Anfragen können bestätigt werden.&quot;
+            );
+        }
+
+<span class="fc" id="L64">        Tier tier = findeTier(anfrage.getTierId());</span>
+
+        // Erst das Tier reservieren: Ist es nicht mehr verfügbar,
+        // bricht es hier ab und die Anfrage bleibt unverändert.
+<span class="fc" id="L68">        tier.reservieren();</span>
+<span class="fc" id="L69">        anfrage.bestaetigen();</span>
+
+<span class="fc" id="L71">        tierRepository.speichern(tier);</span>
+<span class="fc" id="L72">        anfrageRepository.speichern(anfrage);</span>
+<span class="fc" id="L73">    }</span>
+    // Liefert alle Anfragen, die dieser Nutzer gestellt hat.
+    public List&lt;Terminanfrage&gt; meineAnfragen(Long nutzerId) {
+<span class="fc" id="L76">        return anfrageRepository.findenNachNutzer(nutzerId);</span>
+    }
+
+
+    // Der Interessent zieht seine eigene Anfrage zurück.
+    public Terminanfrage anfrageZurueckziehen(long anfrageId, Long nutzerId) {
+
+<span class="fc" id="L83">        Terminanfrage anfrage = findeAnfrage(anfrageId);</span>
+
+        // Erst prüfen, wem die Anfrage gehört, dann den Status ändern
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (!Objects.equals(anfrage.getNutzerId(), nutzerId)) {</span>
+<span class="fc" id="L87">            throw new SecurityException(</span>
+                    &quot;Du kannst nur deine eigenen Anfragen zurückziehen.&quot;
+            );
+        }
+
+<span class="fc" id="L92">        anfrage.zurueckziehen();</span>
+<span class="fc" id="L93">        anfrageRepository.speichern(anfrage);</span>
+
+<span class="fc" id="L95">        return anfrage;</span>
+    }
+
+    // Holt ein Tier aus dem Repository oder meldet, dass es fehlt.
+    private Tier findeTier(Long tierId) {
+
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">        Tier tier = (tierId == null) ? null : tierRepository.finden(tierId);</span>
+
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (tier == null) {</span>
+<span class="fc" id="L104">            throw new IllegalArgumentException(</span>
+                    &quot;Dieses Tier gibt es nicht.&quot;
+            );
+        }
+
+<span class="fc" id="L109">        return tier;</span>
+    }
+    // Holt eine Anfrage aus dem Repository oder meldet, dass sie fehlt.
+    private Terminanfrage findeAnfrage(long anfrageId) {
+
+<span class="fc" id="L114">        Terminanfrage anfrage = anfrageRepository.finden(anfrageId);</span>
+
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        if (anfrage == null) {</span>
+<span class="fc" id="L117">            throw new IllegalArgumentException(</span>
+                    &quot;Diese Terminanfrage gibt es nicht.&quot;
+            );
+        }
+
+<span class="fc" id="L122">        return anfrage;</span>
+    }
+
+    // Prüft, ob der Nutzer für dieses Tier noch eine offene Anfrage hat.
+    private boolean hatOffeneAnfrage(Long tierId, Long nutzerId) {
+
+<span class="fc" id="L128">        return anfrageRepository.findenNachTier(tierId).stream()</span>
+<span class="fc" id="L129">                .anyMatch(anfrage -&gt;</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">                        Objects.equals(anfrage.getNutzerId(), nutzerId)</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">                                &amp;&amp; anfrage.getStatus() == TerminStatus.ANGEFRAGT</span>
+                );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

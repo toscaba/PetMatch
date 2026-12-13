@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InteressentenprofilTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">InteressentenprofilTest.java</span></div><h1>InteressentenprofilTest.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L7">class InteressentenprofilTest {</span>
+
+    @Test
+    void gueltigesProfilKannErstelltWerden() {
+<span class="fc" id="L11">        Interessentenprofil profil = new Interessentenprofil(</span>
+                &quot;Ich bin tierlieb und gerne in der Natur.&quot;,
+                &quot;Regensburg&quot;,
+                &quot;Haus mit Garten&quot;
+        );
+
+<span class="fc" id="L17">        assertEquals(</span>
+                &quot;Ich bin tierlieb und gerne in der Natur.&quot;,
+<span class="fc" id="L19">                profil.getUeberMich()</span>
+        );
+
+<span class="fc" id="L22">        assertEquals(</span>
+                &quot;Regensburg&quot;,
+<span class="fc" id="L24">                profil.getWohnort()</span>
+        );
+
+<span class="fc" id="L27">        assertEquals(</span>
+                &quot;Haus mit Garten&quot;,
+<span class="fc" id="L29">                profil.getWohnsituation()</span>
+        );
+<span class="fc" id="L31">    }</span>
+
+    @Test
+    void leererWohnortWirdAbgelehnt() {
+<span class="fc" id="L35">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L37">                () -&gt; new Interessentenprofil(</span>
+                        &quot;Ich bin tierlieb.&quot;,
+                        &quot;&quot;,
+                        &quot;Haus mit Garten&quot;
+                )
+        );
+<span class="fc" id="L43">    }</span>
+
+    @Test
+    void fehlenderWohnortWirdAbgelehnt() {
+<span class="fc" id="L47">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L49">                () -&gt; new Interessentenprofil(</span>
+                        &quot;Ich bin tierlieb.&quot;,
+                        null,
+                        &quot;Haus mit Garten&quot;
+                )
+        );
+<span class="fc" id="L55">    }</span>
+
+    @Test
+    void leereWohnsituationWirdAbgelehnt() {
+<span class="fc" id="L59">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L61">                () -&gt; new Interessentenprofil(</span>
+                        &quot;Ich bin tierlieb.&quot;,
+                        &quot;Regensburg&quot;,
+                        &quot;&quot;
+                )
+        );
+<span class="fc" id="L67">    }</span>
+
+    @Test
+    void fehlendeWohnsituationWirdAbgelehnt() {
+<span class="fc" id="L71">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L73">                () -&gt; new Interessentenprofil(</span>
+                        &quot;Ich bin tierlieb.&quot;,
+                        &quot;Regensburg&quot;,
+                        null
+                )
+        );
+<span class="fc" id="L79">    }</span>
+
+    @Test
+    void profilOhneBeschreibungKannErstelltWerden() {
+<span class="fc" id="L83">        Interessentenprofil profil = new Interessentenprofil(</span>
+                &quot;&quot;,
+                &quot;Regensburg&quot;,
+                &quot;Wohnung&quot;
+        );
+
+<span class="fc" id="L89">        assertEquals(&quot;&quot;, profil.getUeberMich());</span>
+<span class="fc" id="L90">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,331 @@
+Complexity metrics,So., 13 Dez. 2026 01:26:54 MEZ
+Method,CogC,ev(G),iv(G),v(G)
+"de.petmatch.App.aktion(Context, Consumer<Tier>)",1,2,1,2
+de.petmatch.App.angemeldetenNutzerPruefen(Context),1,2,1,2
+de.petmatch.App.beispieldatenAnlegen(),0,1,1,1
+de.petmatch.App.main(String[]),0,1,1,1
+de.petmatch.App.nutzerAntwort(Nutzer),0,1,1,1
+de.petmatch.App.nutzerRoutenRegistrieren(Javalin),6,3,4,4
+"de.petmatch.App.rollePruefen(Context, Rolle)",1,2,1,2
+de.petmatch.App.terminAntwort(Terminanfrage),3,1,4,4
+de.petmatch.App.terminRoutenRegistrieren(Javalin),2,1,2,2
+de.petmatch.App.terminanfrageFinden(Context),1,2,1,2
+de.petmatch.App.tierRoutenRegistrieren(Javalin),0,1,1,1
+de.petmatch.App.tokenErmitteln(Context),2,2,2,3
+de.petmatch.App.wunschterminLesen(String),3,2,2,4
+de.petmatch.AppTest.shouldAnswerWithTrue(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Interessentenprofil.Interessentenprofil(String, String, String)",0,1,1,1
+de.petmatch.nutzerverwaltung.Interessentenprofil.getUeberMich(),0,1,1,1
+de.petmatch.nutzerverwaltung.Interessentenprofil.getWohnort(),0,1,1,1
+de.petmatch.nutzerverwaltung.Interessentenprofil.getWohnsituation(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Interessentenprofil.pruefeEingaben(String, String)",4,3,3,5
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.fehlendeWohnsituationWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.fehlenderWohnortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.gueltigesProfilKannErstelltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.leereWohnsituationWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.leererWohnortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.InteressentenprofilTest.profilOhneBeschreibungKannErstelltWerden(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Nutzer.Nutzer(Long, String, String, String, Rolle)",0,1,1,1
+"de.petmatch.nutzerverwaltung.Nutzer.datenAendern(String, String)",0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getEmail(),0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getId(),0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getInteressentenprofil(),0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getName(),0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getRolle(),0,1,1,1
+de.petmatch.nutzerverwaltung.Nutzer.getVermittlerprofil(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Nutzer.interessentenprofilBearbeiten(String, String, String)",1,2,1,2
+"de.petmatch.nutzerverwaltung.Nutzer.interessentenprofilErstellen(String, String, String)",2,3,1,3
+de.petmatch.nutzerverwaltung.Nutzer.passwortPruefen(String),0,1,1,1
+"de.petmatch.nutzerverwaltung.Nutzer.pruefeEingaben(String, String, String, Rolle)",3,3,2,4
+"de.petmatch.nutzerverwaltung.Nutzer.pruefeNutzerdaten(String, String)",4,3,3,5
+"de.petmatch.nutzerverwaltung.Nutzer.vermittlerprofilBearbeiten(boolean, String)",1,2,1,2
+"de.petmatch.nutzerverwaltung.Nutzer.vermittlerprofilErstellen(boolean, String)",2,3,1,3
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.angemeldeterNutzerKannDatenAendern(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.bereitsVergebeneEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.datenaenderungOhneAnmeldungWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.interessentDarfKeinVermittlerprofilBearbeiten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.interessentKannProfilAnlegenUndBearbeiten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.profilbearbeitungOhneAnmeldungWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest.vermittlerKannProfilAnlegenUndBearbeiten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepository.alle(),0,1,1,1
+"de.petmatch.nutzerverwaltung.NutzerRepository.datenAendern(Long, String, String)",3,3,2,4
+de.petmatch.nutzerverwaltung.NutzerRepository.finden(Long),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepository.findenNachEmail(String),4,4,2,4
+de.petmatch.nutzerverwaltung.NutzerRepository.naechsteId(),1,1,1,2
+de.petmatch.nutzerverwaltung.NutzerRepository.speichern(Nutzer),4,4,2,5
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.alleNutzerKoennenAbgerufenWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.bereitsBelegteIdWirdUebersprungen(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteEmailMitAndererSchreibweiseWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.doppelteIdWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.emailSucheIgnoriertGrossKleinschreibung(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.fehlendeEmailBeiSucheLiefertNull(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.fehlenderNutzerWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.idsWerdenFortlaufendVergeben(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.neuesRepositoryIstLeer(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerKannAnhandEmailGefundenWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerKannGespeichertWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.nutzerOhneIdWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.unbekannteEmailLiefertNull(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.unbekannteIdLiefertNull(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest.zurueckgegebeneListeVeraendertRepositoryNicht(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.emailKannGeaendertWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.falschesPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.fehlendeRolleWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.fehlendesPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.gueltigerNutzerKannErstelltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.interessentDarfKeinVermittlerprofilErstellen(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.interessentKannInteressentenprofilErstellen(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.korrektesPasswortWirdErkannt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.leereEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.leererNameWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.leererNeuerNameWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.nameKannGeaendertWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.nameUndEmailKoennenGemeinsamGeaendertWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.neuerNutzerBesitztNochKeinProfil(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.nutzerIdBleibtBeiDatenaenderungErhalten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.passwortBleibtBeiDatenaenderungErhalten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.rolleBleibtBeiDatenaenderungErhalten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeDatenaenderungErhaeltBisherigeDaten(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigeNeueEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.ungueltigesProfilWirdNichtGespeichert(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerDarfKeinInteressentenprofilErstellen(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerKannErstelltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.vermittlerKannVermittlerprofilErstellen(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.zuKurzesPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.zweitesInteressentenprofilWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerTest.zweitesVermittlerprofilWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.NutzerVerwaltung(NutzerRepository),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.abmelden(String),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.angemeldetenNutzerErmitteln(String),1,2,1,2
+de.petmatch.nutzerverwaltung.NutzerVerwaltung.angemeldetenNutzerPruefen(String),1,2,1,2
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.anmelden(String, String)",4,3,5,7
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.datenAendern(String, String, String)",0,1,1,1
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.interessentenprofilBearbeiten(String, String, String, String)",0,1,1,1
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.registrieren(String, String, String, Rolle)",0,1,1,1
+"de.petmatch.nutzerverwaltung.NutzerVerwaltung.vermittlerprofilBearbeiten(String, boolean, String)",0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.abmeldungOhneTokenVerursachtKeinenFehler(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.angemeldeterNutzerKannErmitteltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungIgnoriertGrossKleinschreibungDerEmail(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitFalschemPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitLeeremPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitLeererEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungMitUnbekannterEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungOhneEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.anmeldungOhnePasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.doppelteRegistrierungWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.fehlendesTokenLiefertKeinenNutzer(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.interessentKannSichRegistrieren(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.mehrereAnmeldungenSindUnabhaengig(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.nutzerKannSichAbmelden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.nutzerKannSichNachAbmeldungErneutAnmelden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierteNutzerErhaltenUnterschiedlicheIds(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierterNutzerKannSichAnmelden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierterNutzerWirdGespeichert(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registriertesPasswortKannGeprueftWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierungMitUngueltigerEmailWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.registrierungMitZuKurzemPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.ungueltigeZugangsdatenErzeugenGleicheFehlermeldung(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.ungueltigesTokenLiefertKeinenNutzer(),0,1,1,1
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest.vermittlerKannSichRegistrieren(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasher.PasswortHasher(),0,1,1,1
+"de.petmatch.nutzerverwaltung.PasswortHasher.berechneHash(String, byte[])",1,1,1,2
+de.petmatch.nutzerverwaltung.PasswortHasher.hashen(String),1,2,1,2
+"de.petmatch.nutzerverwaltung.PasswortHasher.pruefen(String, String)",7,4,3,9
+de.petmatch.nutzerverwaltung.PasswortHasherTest.beschaedigterHashWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.falschesPasswortWirdNichtVerifiziert(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.fehlenderHashWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.gleichePasswoerterErzeugenUnterschiedlicheHashes(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.korrektesPasswortWirdVerifiziert(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.nullPasswortKannNichtGehashtWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.nullPasswortWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.passwortWirdNichtImKlartextGespeichert(),0,1,1,1
+de.petmatch.nutzerverwaltung.PasswortHasherTest.ungueltigerHashWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.nutzerErmitteln(String),1,2,1,2
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.sitzungBeenden(String),1,1,2,2
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.sitzungErstellen(Long),2,2,2,3
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung.tokenErzeugen(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.abmeldungBeeinflusstAndereSitzungenNicht(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.fehlendeNutzerIdWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.fehlendesTokenLiefertNull(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.mehrereNutzerKoennenSitzungenBesitzen(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungIstNutzerZugeordnet(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungKannBeendetWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungKannErstelltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.sitzungstokensSindEindeutig(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.unbekannteSitzungKannFehlerfreiBeendetWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest.unbekanntesTokenLiefertNull(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Vermittlerprofil.Vermittlerprofil(boolean, String)",0,1,1,1
+de.petmatch.nutzerverwaltung.Vermittlerprofil.getTierheimName(),0,1,1,1
+de.petmatch.nutzerverwaltung.Vermittlerprofil.isTierheim(),0,1,1,1
+"de.petmatch.nutzerverwaltung.Vermittlerprofil.pruefeEingaben(boolean, String)",3,2,3,4
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.privaterVermittlerMitLeeremTierheimnamenIstGueltig(),0,1,1,1
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.privatesVermittlerprofilKannErstelltWerden(),0,1,1,1
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimMitLeeremNamenWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimOhneNamenWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimnameNurAusLeerzeichenWirdAbgelehnt(),0,1,1,1
+de.petmatch.nutzerverwaltung.VermittlerprofilTest.tierheimprofilKannErstelltWerden(),0,1,1,1
+"de.petmatch.terminvermittlung.TerminVerwaltung.TerminVerwaltung(TerminanfrageRepository, TierRepository)",0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltung.anfrageBestaetigen(long),1,2,1,2
+"de.petmatch.terminvermittlung.TerminVerwaltung.anfrageStellen(Long, Long, LocalDateTime)",2,3,1,3
+"de.petmatch.terminvermittlung.TerminVerwaltung.anfrageZurueckziehen(long, Long)",1,2,1,2
+de.petmatch.terminvermittlung.TerminVerwaltung.findeAnfrage(long),1,2,1,2
+de.petmatch.terminvermittlung.TerminVerwaltung.findeTier(Long),2,2,2,3
+"de.petmatch.terminvermittlung.TerminVerwaltung.hatOffeneAnfrage(Long, Long)",1,1,2,2
+de.petmatch.terminvermittlung.TerminVerwaltung.meineAnfragen(Long),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.abgelehnteAnfrageReserviertDasTierNicht(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerAnderesTierIstMoeglich(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerReserviertesTierWirdAbgelehnt(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageFuerUnbekanntesTierWirdAbgelehnt(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.anfrageKannGestelltWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.bestaetigteAnfrageKannNichtZurueckgezogenWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.bestaetigungReserviertDasTier(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.eigeneAnfrageKannZurueckgezogenWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.fremdeAnfrageKannNichtZurueckgezogenWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.meineAnfragenLiefertNurEigeneAnfragen(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.nachAblehnungIstNeueAnfrageMoeglich(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.unbekannteAnfrageKannNichtBestaetigtWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.vorbereiten(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.zweiteAnfrageFuerReserviertesTierKannNichtBestaetigtWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminVerwaltungTest.zweiteOffeneAnfrageFuerDasselbeTierWirdAbgelehnt(),0,1,1,1
+"de.petmatch.terminvermittlung.Terminanfrage.Terminanfrage(Long, Long, Long, LocalDateTime)",0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.ablehnen(),1,2,1,2
+de.petmatch.terminvermittlung.Terminanfrage.bestaetigen(),1,2,1,2
+de.petmatch.terminvermittlung.Terminanfrage.getId(),0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.getNutzerId(),0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.getStatus(),0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.getTierId(),0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.getWunschtermin(),0,1,1,1
+de.petmatch.terminvermittlung.Terminanfrage.pruefeWunschtermin(LocalDateTime),2,3,1,3
+de.petmatch.terminvermittlung.Terminanfrage.zurueckziehen(),1,2,1,2
+de.petmatch.terminvermittlung.TerminanfrageRepository.alle(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepository.finden(long),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepository.findenNachNutzer(Long),3,1,3,3
+de.petmatch.terminvermittlung.TerminanfrageRepository.findenNachTier(Long),3,1,3,3
+de.petmatch.terminvermittlung.TerminanfrageRepository.naechsteId(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepository.speichern(Terminanfrage),2,3,1,3
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.alleAnfragenKoennenAbgerufenWerden(),0,1,1,1
+"de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrage(Long, Long, Long)",0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrageKannGespeichertWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfrageOhneIdWirdAbgelehnt(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfragenKoennenNachNutzerGefundenWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.anfragenKoennenNachTierGefundenWerden(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.fehlendeAnfrageWirdAbgelehnt(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.idsWerdenFortlaufendVergeben(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.neuesRepositoryIstLeer(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.unbekannteIdLiefertNull(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest.zurueckgegebeneListeVeraendertRepositoryNicht(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.neueAnfrage(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testAblehnen(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testAnfangsstatus(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testBestaetigen(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testBestaetigenNachAblehnung(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testDoppelteBestaetigung(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testTerminanfrageErstellen(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testWunschterminInVergangenheit(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testWunschterminNull(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testZurueckziehen(),0,1,1,1
+de.petmatch.terminvermittlung.TerminanfrageTest.testZurueckziehenNachBestaetigung(),0,1,1,1
+"de.petmatch.tierverwaltung.Tier.Tier(Long, Long, String, String, String, int, String, ...)",0,1,1,1
+de.petmatch.tierverwaltung.Tier.adoptieren(),1,2,1,2
+"de.petmatch.tierverwaltung.Tier.aendern(String, String, String, int, String, String)",0,1,1,1
+de.petmatch.tierverwaltung.Tier.freigeben(),1,2,1,2
+de.petmatch.tierverwaltung.Tier.getAlter(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getCharakter(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getFoto(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getId(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getName(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getNutzerId(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getRasse(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getStatus(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.getTierart(),0,1,1,1
+de.petmatch.tierverwaltung.Tier.loeschen(),1,2,1,2
+"de.petmatch.tierverwaltung.Tier.pruefeEingaben(String, String, int)",5,4,3,6
+de.petmatch.tierverwaltung.Tier.reservieren(),1,2,1,2
+de.petmatch.tierverwaltung.TierRepository.alle(),0,1,1,1
+de.petmatch.tierverwaltung.TierRepository.finden(long),0,1,1,1
+de.petmatch.tierverwaltung.TierRepository.naechsteId(),0,1,1,1
+de.petmatch.tierverwaltung.TierRepository.speichern(Tier),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.neuesTier(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testAdoptionOhneReservierung(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testAlterNull(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testAnfangsstatus(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testDoppelteReservierung(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testFreigebenOhneReservierung(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testGeloeschtesTier(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testLeereTierart(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testLeererName(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testNameNull(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testNegativesAlter(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierAdoptieren(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierAendern(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierAendernUngueltig(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierErstellen(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierFreigeben(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierLoeschen(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierReservieren(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testTierartNull(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testVermitteltesTier(),0,1,1,1
+de.petmatch.tierverwaltung.TierTest.testVermittlerZuordnung(),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltung.TierVerwaltung(List<Tier>),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltung.getVerfuegbareTiere(),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltungTest.testAlleTiereReserviert(),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltungTest.testLeereTierverwaltung(),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltungTest.testVerfuegbareTiereFiltern(),0,1,1,1
+de.petmatch.tierverwaltung.TierVerwaltungTest.testVermittelteUndGeloeschteTiere(),0,1,1,1
+
+Class,OCavg,OCmax,WMC
+de.petmatch.App,"1,85",4,24
+de.petmatch.App.AnmeldeDaten,n/a,n/a,0
+de.petmatch.App.InteressentenprofilDaten,n/a,n/a,0
+de.petmatch.App.NutzerAntwort,n/a,n/a,0
+de.petmatch.App.NutzerDaten,n/a,n/a,0
+de.petmatch.App.RegistrierungsDaten,n/a,n/a,0
+de.petmatch.App.TerminAntwort,n/a,n/a,0
+de.petmatch.App.TerminDaten,n/a,n/a,0
+de.petmatch.App.TierDaten,n/a,n/a,0
+de.petmatch.App.VermittlerprofilDaten,n/a,n/a,0
+de.petmatch.AppTest,"1,00",1,1
+de.petmatch.nutzerverwaltung.Interessentenprofil,"1,40",3,7
+de.petmatch.nutzerverwaltung.InteressentenprofilTest,"1,00",1,6
+de.petmatch.nutzerverwaltung.Nutzer,"1,67",3,25
+de.petmatch.nutzerverwaltung.NutzerProfilverwaltungTest,"1,00",1,7
+de.petmatch.nutzerverwaltung.NutzerRepository,"2,50",4,15
+de.petmatch.nutzerverwaltung.NutzerRepositoryTest,"1,00",1,16
+de.petmatch.nutzerverwaltung.NutzerTest,"1,00",1,27
+de.petmatch.nutzerverwaltung.NutzerVerwaltung,"1,44",3,13
+de.petmatch.nutzerverwaltung.NutzerVerwaltungTest,"1,00",1,24
+de.petmatch.nutzerverwaltung.PasswortHasher,"2,00",4,8
+de.petmatch.nutzerverwaltung.PasswortHasherTest,"1,00",1,9
+de.petmatch.nutzerverwaltung.Rolle,n/a,n/a,0
+de.petmatch.nutzerverwaltung.Sitzungsverwaltung,"2,00",3,8
+de.petmatch.nutzerverwaltung.SitzungsverwaltungTest,"1,00",1,10
+de.petmatch.nutzerverwaltung.Vermittlerprofil,"1,25",2,5
+de.petmatch.nutzerverwaltung.VermittlerprofilTest,"1,00",1,6
+de.petmatch.terminvermittlung.TerminStatus,n/a,n/a,0
+de.petmatch.terminvermittlung.TerminVerwaltung,"1,88",3,15
+de.petmatch.terminvermittlung.TerminVerwaltungTest,"1,00",1,15
+de.petmatch.terminvermittlung.Terminanfrage,"1,50",3,15
+de.petmatch.terminvermittlung.TerminanfrageRepository,"2,00",3,12
+de.petmatch.terminvermittlung.TerminanfrageRepositoryTest,"1,00",1,11
+de.petmatch.terminvermittlung.TerminanfrageTest,"1,00",1,11
+de.petmatch.tierverwaltung.Tier,"1,44",4,23
+de.petmatch.tierverwaltung.TierRepository,"1,00",1,4
+de.petmatch.tierverwaltung.TierStatus,n/a,n/a,0
+de.petmatch.tierverwaltung.TierTest,"1,00",1,21
+de.petmatch.tierverwaltung.TierVerwaltung,"1,00",1,2
+de.petmatch.tierverwaltung.TierVerwaltungTest,"1,00",1,4
+
+Package,v(G)avg,v(G)tot
+de.petmatch,"2,14",30
+de.petmatch.nutzerverwaltung,"1,35",205
+de.petmatch.terminvermittlung,"1,31",80
+de.petmatch.tierverwaltung,"1,19",56
+
+Module,v(G)avg,v(G)tot
+petmatch,"1,35",371
+
+Project,v(G)avg,v(G)tot
+project,"1,35",371
+

@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NutzerTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">NutzerTest.java</span></div><h1>NutzerTest.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L7">class NutzerTest {</span>
+
+    @Test
+    void gueltigerNutzerKannErstelltWerden() {
+<span class="fc" id="L11">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L12">                1L,</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L19">        assertEquals(1L, nutzer.getId());</span>
+<span class="fc" id="L20">        assertEquals(&quot;Max Mustermann&quot;, nutzer.getName());</span>
+<span class="fc" id="L21">        assertEquals(&quot;max@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L22">        assertEquals(Rolle.INTERESSENT, nutzer.getRolle());</span>
+<span class="fc" id="L23">    }</span>
+
+    @Test
+    void vermittlerKannErstelltWerden() {
+<span class="fc" id="L27">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L28">                2L,</span>
+                &quot;Tierheim Regensburg&quot;,
+                &quot;tierheim@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.VERMITTLER
+        );
+
+<span class="fc" id="L35">        assertEquals(Rolle.VERMITTLER, nutzer.getRolle());</span>
+<span class="fc" id="L36">    }</span>
+
+    @Test
+    void leererNameWirdAbgelehnt() {
+<span class="fc" id="L40">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="pc" id="L41">                new Nutzer(</span>
+<span class="nc" id="L42">                        1L, &quot;&quot;, &quot;max@example.com&quot;,</span>
+                        &quot;Test1234!&quot;, Rolle.INTERESSENT
+                )
+        );
+<span class="fc" id="L46">    }</span>
+
+    @Test
+    void ungueltigeEmailWirdAbgelehnt() {
+<span class="fc" id="L50">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="pc" id="L51">                new Nutzer(</span>
+<span class="nc" id="L52">                        1L, &quot;Max Mustermann&quot;, &quot;ungueltig&quot;,</span>
+                        &quot;Test1234!&quot;, Rolle.INTERESSENT
+                )
+        );
+<span class="fc" id="L56">    }</span>
+
+    @Test
+    void leereEmailWirdAbgelehnt() {
+<span class="fc" id="L60">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="pc" id="L61">                new Nutzer(</span>
+<span class="nc" id="L62">                        1L, &quot;Max Mustermann&quot;, &quot;&quot;,</span>
+                        &quot;Test1234!&quot;, Rolle.INTERESSENT
+                )
+        );
+<span class="fc" id="L66">    }</span>
+
+    @Test
+    void zuKurzesPasswortWirdAbgelehnt() {
+<span class="fc" id="L70">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="pc" id="L71">                new Nutzer(</span>
+<span class="nc" id="L72">                        1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                        &quot;abc&quot;, Rolle.INTERESSENT
+                )
+        );
+<span class="fc" id="L76">    }</span>
+
+    @Test
+    void fehlendeRolleWirdAbgelehnt() {
+<span class="fc" id="L80">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="pc" id="L81">                new Nutzer(</span>
+<span class="nc" id="L82">                        1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                        &quot;Test1234!&quot;, null
+                )
+        );
+<span class="fc" id="L86">    }</span>
+
+    @Test
+void korrektesPasswortWirdErkannt() {
+<span class="fc" id="L90">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L91">            1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+            &quot;Test1234!&quot;, Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L95">    assertTrue(nutzer.passwortPruefen(&quot;Test1234!&quot;));</span>
+<span class="fc" id="L96">}</span>
+
+@Test
+void falschesPasswortWirdAbgelehnt() {
+<span class="fc" id="L100">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L101">            1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+            &quot;Test1234!&quot;, Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L105">    assertFalse(nutzer.passwortPruefen(&quot;Falsch123!&quot;));</span>
+<span class="fc" id="L106">}</span>
+
+@Test
+void fehlendesPasswortWirdAbgelehnt() {
+<span class="fc" id="L110">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L111">            1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+            &quot;Test1234!&quot;, Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L115">    assertFalse(nutzer.passwortPruefen(null));</span>
+<span class="fc" id="L116">}</span>
+
+@Test
+void neuerNutzerBesitztNochKeinProfil() {
+<span class="fc" id="L120">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L121">            1L,</span>
+            &quot;Max Mustermann&quot;,
+            &quot;max@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L128">    assertNull(nutzer.getInteressentenprofil());</span>
+<span class="fc" id="L129">    assertNull(nutzer.getVermittlerprofil());</span>
+<span class="fc" id="L130">}</span>
+
+@Test
+void interessentKannInteressentenprofilErstellen() {
+<span class="fc" id="L134">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L135">            1L,</span>
+            &quot;Max Mustermann&quot;,
+            &quot;max@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L142">    nutzer.interessentenprofilErstellen(</span>
+            &quot;Ich bin tierlieb.&quot;,
+            &quot;Regensburg&quot;,
+            &quot;Haus mit Garten&quot;
+    );
+
+<span class="fc" id="L148">    assertNotNull(nutzer.getInteressentenprofil());</span>
+<span class="fc" id="L149">    assertEquals(</span>
+            &quot;Regensburg&quot;,
+<span class="fc" id="L151">            nutzer.getInteressentenprofil().getWohnort()</span>
+    );
+<span class="fc" id="L153">    assertNull(nutzer.getVermittlerprofil());</span>
+<span class="fc" id="L154">}</span>
+
+@Test
+void vermittlerKannVermittlerprofilErstellen() {
+<span class="fc" id="L158">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L159">            2L,</span>
+            &quot;Tierheim Regensburg&quot;,
+            &quot;tierheim@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.VERMITTLER
+    );
+
+<span class="fc" id="L166">    nutzer.vermittlerprofilErstellen(</span>
+            true,
+            &quot;Tierheim Regensburg&quot;
+    );
+
+<span class="fc" id="L171">    assertNotNull(nutzer.getVermittlerprofil());</span>
+<span class="fc" id="L172">    assertTrue(nutzer.getVermittlerprofil().isTierheim());</span>
+<span class="fc" id="L173">    assertNull(nutzer.getInteressentenprofil());</span>
+<span class="fc" id="L174">}</span>
+
+@Test
+void interessentDarfKeinVermittlerprofilErstellen() {
+<span class="fc" id="L178">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L179">            1L,</span>
+            &quot;Max Mustermann&quot;,
+            &quot;max@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L186">    assertThrows(</span>
+            IllegalStateException.class,
+<span class="nc" id="L188">            () -&gt; nutzer.vermittlerprofilErstellen(false, null)</span>
+    );
+
+<span class="fc" id="L191">    assertNull(nutzer.getVermittlerprofil());</span>
+<span class="fc" id="L192">}</span>
+
+@Test
+void vermittlerDarfKeinInteressentenprofilErstellen() {
+<span class="fc" id="L196">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L197">            2L,</span>
+            &quot;Tierheim Regensburg&quot;,
+            &quot;tierheim@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.VERMITTLER
+    );
+
+<span class="fc" id="L204">    assertThrows(</span>
+            IllegalStateException.class,
+<span class="nc" id="L206">            () -&gt; nutzer.interessentenprofilErstellen(</span>
+                    &quot;Tierlieb&quot;,
+                    &quot;Regensburg&quot;,
+                    &quot;Haus&quot;
+            )
+    );
+
+<span class="fc" id="L213">    assertNull(nutzer.getInteressentenprofil());</span>
+<span class="fc" id="L214">}</span>
+
+@Test
+void zweitesInteressentenprofilWirdAbgelehnt() {
+<span class="fc" id="L218">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L219">            1L,</span>
+            &quot;Max Mustermann&quot;,
+            &quot;max@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L226">    nutzer.interessentenprofilErstellen(</span>
+            &quot;Tierlieb&quot;,
+            &quot;Regensburg&quot;,
+            &quot;Haus&quot;
+    );
+
+<span class="fc" id="L232">    assertThrows(</span>
+            IllegalStateException.class,
+<span class="nc" id="L234">            () -&gt; nutzer.interessentenprofilErstellen(</span>
+                    &quot;Neue Beschreibung&quot;,
+                    &quot;Muenchen&quot;,
+                    &quot;Wohnung&quot;
+            )
+    );
+
+<span class="fc" id="L241">    assertEquals(</span>
+            &quot;Regensburg&quot;,
+<span class="fc" id="L243">            nutzer.getInteressentenprofil().getWohnort()</span>
+    );
+<span class="fc" id="L245">}</span>
+
+@Test
+void zweitesVermittlerprofilWirdAbgelehnt() {
+<span class="fc" id="L249">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L250">            2L,</span>
+            &quot;Tierheim Regensburg&quot;,
+            &quot;tierheim@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.VERMITTLER
+    );
+
+<span class="fc" id="L257">    nutzer.vermittlerprofilErstellen(</span>
+            true,
+            &quot;Tierheim Regensburg&quot;
+    );
+
+<span class="fc" id="L262">    assertThrows(</span>
+            IllegalStateException.class,
+<span class="nc" id="L264">            () -&gt; nutzer.vermittlerprofilErstellen(</span>
+                    true,
+                    &quot;Anderes Tierheim&quot;
+            )
+    );
+
+<span class="fc" id="L270">    assertEquals(</span>
+            &quot;Tierheim Regensburg&quot;,
+<span class="fc" id="L272">            nutzer.getVermittlerprofil().getTierheimName()</span>
+    );
+<span class="fc" id="L274">}</span>
+
+@Test
+void ungueltigesProfilWirdNichtGespeichert() {
+<span class="fc" id="L278">    Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L279">            1L,</span>
+            &quot;Max Mustermann&quot;,
+            &quot;max@example.com&quot;,
+            &quot;Test1234!&quot;,
+            Rolle.INTERESSENT
+    );
+
+<span class="fc" id="L286">    assertThrows(</span>
+            IllegalArgumentException.class,
+<span class="nc" id="L288">            () -&gt; nutzer.interessentenprofilErstellen(</span>
+                    &quot;Tierlieb&quot;,
+                    &quot;&quot;,
+                    &quot;Haus&quot;
+            )
+    );
+
+<span class="fc" id="L295">    assertNull(nutzer.getInteressentenprofil());</span>
+<span class="fc" id="L296">}</span>
+
+    @Test
+    void nameKannGeaendertWerden() {
+<span class="fc" id="L300">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L301">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L305">        nutzer.datenAendern(</span>
+                &quot;Max Mueller&quot;, &quot;max@example.com&quot;
+        );
+
+<span class="fc" id="L309">        assertEquals(&quot;Max Mueller&quot;, nutzer.getName());</span>
+<span class="fc" id="L310">    }</span>
+
+    @Test
+    void emailKannGeaendertWerden() {
+<span class="fc" id="L314">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L315">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L319">        nutzer.datenAendern(</span>
+                &quot;Max Mustermann&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L323">        assertEquals(&quot;neu@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L324">    }</span>
+
+    @Test
+    void nameUndEmailKoennenGemeinsamGeaendertWerden() {
+<span class="fc" id="L328">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L329">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L333">        nutzer.datenAendern(</span>
+                &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L337">        assertEquals(&quot;Max Mueller&quot;, nutzer.getName());</span>
+<span class="fc" id="L338">        assertEquals(&quot;neu@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L339">    }</span>
+
+    @Test
+    void leererNeuerNameWirdAbgelehnt() {
+<span class="fc" id="L343">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L344">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L348">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L350">                () -&gt; nutzer.datenAendern(</span>
+                        &quot;&quot;, &quot;max@example.com&quot;
+                )
+        );
+<span class="fc" id="L354">    }</span>
+
+    @Test
+    void ungueltigeNeueEmailWirdAbgelehnt() {
+<span class="fc" id="L358">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L359">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L363">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L365">                () -&gt; nutzer.datenAendern(</span>
+                        &quot;Max Mustermann&quot;, &quot;ungueltig&quot;
+                )
+        );
+<span class="fc" id="L369">    }</span>
+
+    @Test
+    void nutzerIdBleibtBeiDatenaenderungErhalten() {
+<span class="fc" id="L373">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L374">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L378">        nutzer.datenAendern(</span>
+                &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L382">        assertEquals(1L, nutzer.getId());</span>
+<span class="fc" id="L383">    }</span>
+
+    @Test
+    void rolleBleibtBeiDatenaenderungErhalten() {
+<span class="fc" id="L387">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L388">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L392">        nutzer.datenAendern(</span>
+                &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L396">        assertEquals(Rolle.INTERESSENT, nutzer.getRolle());</span>
+<span class="fc" id="L397">    }</span>
+
+    @Test
+    void ungueltigeDatenaenderungErhaeltBisherigeDaten() {
+<span class="fc" id="L401">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L402">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L406">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L408">                () -&gt; nutzer.datenAendern(</span>
+                        &quot;Max Mueller&quot;, &quot;ungueltig&quot;
+                )
+        );
+
+<span class="fc" id="L413">        assertEquals(&quot;Max Mustermann&quot;, nutzer.getName());</span>
+<span class="fc" id="L414">        assertEquals(&quot;max@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L415">    }</span>
+
+    @Test
+    void passwortBleibtBeiDatenaenderungErhalten() {
+<span class="fc" id="L419">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L420">                1L, &quot;Max Mustermann&quot;, &quot;max@example.com&quot;,</span>
+                &quot;Test1234!&quot;, Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L424">        nutzer.datenAendern(</span>
+                &quot;Max Mueller&quot;, &quot;neu@example.com&quot;
+        );
+
+<span class="fc" id="L428">        assertTrue(nutzer.passwortPruefen(&quot;Test1234!&quot;));</span>
+<span class="fc" id="L429">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

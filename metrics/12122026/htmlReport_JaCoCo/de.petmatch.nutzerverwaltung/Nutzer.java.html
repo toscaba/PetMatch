@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Nutzer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">Nutzer.java</span></div><h1>Nutzer.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+public class Nutzer {
+
+    private final Long id;
+    private String name;
+    private String email;
+    private Rolle rolle;
+    private final String passwortHash;
+
+    private Interessentenprofil interessentenprofil;
+    private Vermittlerprofil vermittlerprofil;
+
+    public Nutzer(
+            Long id,
+            String name,
+            String email,
+            String passwort,
+<span class="fc" id="L19">            Rolle rolle) {</span>
+
+<span class="fc" id="L21">        pruefeEingaben(name, email, passwort, rolle);</span>
+
+<span class="fc" id="L23">        this.id = id;</span>
+<span class="fc" id="L24">        this.name = name;</span>
+<span class="fc" id="L25">        this.email = email;</span>
+<span class="fc" id="L26">        this.rolle = rolle;</span>
+<span class="fc" id="L27">        this.passwortHash = PasswortHasher.hashen(passwort);</span>
+<span class="fc" id="L28">    }</span>
+
+    private void pruefeEingaben(
+            String name,
+            String email,
+            String passwort,
+            Rolle rolle) {
+
+<span class="fc" id="L36">        pruefeNutzerdaten(name, email);</span>
+
+<span class="pc bpc" id="L38" title="1 of 4 branches missed.">        if (passwort == null || passwort.length() &lt; 8) {</span>
+<span class="fc" id="L39">            throw new IllegalArgumentException(</span>
+                    &quot;Das Passwort muss mindestens 8 Zeichen enthalten.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (rolle == null) {</span>
+<span class="fc" id="L45">            throw new IllegalArgumentException(</span>
+                    &quot;Eine Rolle muss ausgewaehlt werden.&quot;
+            );
+        }
+<span class="fc" id="L49">    }</span>
+
+    private void pruefeNutzerdaten(String name, String email) {
+
+<span class="pc bpc" id="L53" title="1 of 4 branches missed.">        if (name == null || name.isBlank()) {</span>
+<span class="fc" id="L54">            throw new IllegalArgumentException(</span>
+                    &quot;Der Name darf nicht leer sein.&quot;
+            );
+        }
+
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        if (email == null</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                || !email.matches(&quot;^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$&quot;)) {</span>
+
+<span class="fc" id="L62">            throw new IllegalArgumentException(</span>
+                    &quot;Die E-Mail-Adresse ist ungueltig.&quot;
+            );
+        }
+<span class="fc" id="L66">    }</span>
+
+    void datenAendern(String name, String email) {
+
+<span class="fc" id="L70">        pruefeNutzerdaten(name, email);</span>
+
+<span class="fc" id="L72">        this.name = name;</span>
+<span class="fc" id="L73">        this.email = email;</span>
+<span class="fc" id="L74">    }</span>
+
+    public boolean passwortPruefen(String passwort) {
+<span class="fc" id="L77">        return PasswortHasher.pruefen(passwort, passwortHash);</span>
+    }
+
+    public void interessentenprofilErstellen(
+            String ueberMich,
+            String wohnort,
+            String wohnsituation) {
+
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (rolle != Rolle.INTERESSENT) {</span>
+<span class="fc" id="L86">            throw new IllegalStateException(</span>
+                    &quot;Nur Interessenten duerfen ein Interessentenprofil erstellen.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (interessentenprofil != null) {</span>
+<span class="fc" id="L92">            throw new IllegalStateException(</span>
+                    &quot;Es existiert bereits ein Interessentenprofil.&quot;
+            );
+        }
+
+<span class="fc" id="L97">        this.interessentenprofil = new Interessentenprofil(</span>
+                ueberMich,
+                wohnort,
+                wohnsituation
+        );
+<span class="fc" id="L102">    }</span>
+
+    public void vermittlerprofilErstellen(
+            boolean istTierheim,
+            String tierheimName) {
+
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        if (rolle != Rolle.VERMITTLER) {</span>
+<span class="fc" id="L109">            throw new IllegalStateException(</span>
+                    &quot;Nur Vermittler duerfen ein Vermittlerprofil erstellen.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (vermittlerprofil != null) {</span>
+<span class="fc" id="L115">            throw new IllegalStateException(</span>
+                    &quot;Es existiert bereits ein Vermittlerprofil.&quot;
+            );
+        }
+
+<span class="fc" id="L120">        this.vermittlerprofil = new Vermittlerprofil(</span>
+                istTierheim,
+                tierheimName
+        );
+<span class="fc" id="L124">    }</span>
+
+    void interessentenprofilBearbeiten(
+            String ueberMich,
+            String wohnort,
+            String wohnsituation) {
+
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">        if (rolle != Rolle.INTERESSENT) {</span>
+<span class="nc" id="L132">            throw new IllegalStateException(</span>
+                    &quot;Nur Interessenten duerfen dieses Profil bearbeiten.&quot;
+            );
+        }
+
+<span class="fc" id="L137">        this.interessentenprofil = new Interessentenprofil(</span>
+                ueberMich,
+                wohnort,
+                wohnsituation
+        );
+<span class="fc" id="L142">    }</span>
+
+    void vermittlerprofilBearbeiten(
+            boolean istTierheim,
+            String tierheimName) {
+
+<span class="fc bfc" id="L148" title="All 2 branches covered.">        if (rolle != Rolle.VERMITTLER) {</span>
+<span class="fc" id="L149">            throw new IllegalStateException(</span>
+                    &quot;Nur Vermittler duerfen dieses Profil bearbeiten.&quot;
+            );
+        }
+
+<span class="fc" id="L154">        this.vermittlerprofil = new Vermittlerprofil(</span>
+                istTierheim,
+                tierheimName
+        );
+<span class="fc" id="L158">    }</span>
+
+    public Interessentenprofil getInteressentenprofil() {
+<span class="fc" id="L161">        return interessentenprofil;</span>
+    }
+
+    public Vermittlerprofil getVermittlerprofil() {
+<span class="fc" id="L165">        return vermittlerprofil;</span>
+    }
+
+    public Long getId() {
+<span class="fc" id="L169">        return id;</span>
+    }
+
+    public String getName() {
+<span class="fc" id="L173">        return name;</span>
+    }
+
+    public String getEmail() {
+<span class="fc" id="L177">        return email;</span>
+    }
+
+    public Rolle getRolle() {
+<span class="fc" id="L181">        return rolle;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
