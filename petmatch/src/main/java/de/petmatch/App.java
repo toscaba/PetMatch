@@ -89,7 +89,10 @@ public class App {
     record TerminAntwort(
             Long id,
             Long tierId,
+            String tierName,
             Long nutzerId,
+            String interessentName,
+            de.petmatch.nutzerverwaltung.Interessentenprofil interessentenprofil,
             String wunschtermin,
             TerminStatus status
     ) {}
@@ -342,6 +345,39 @@ public class App {
             ctx.status(201).json(terminAntwort(anfrage));
         });
 
+        // Interessent sieht seine eigenen Anfragen
+        app.get("/api/termine/meine", ctx -> {
+
+            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);
+
+            ctx.json(
+                    terminVerwaltung.meineAnfragen(nutzer.getId()).stream()
+                            .map(App::terminAntwort)
+                            .toList()
+            );
+        });
+
+        // Interessent zieht seine eigene Anfrage zurück
+        app.post("/api/termine/{id}/zurueckziehen", ctx -> {
+
+            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);
+
+            long anfrageId = Long.parseLong(ctx.pathParam("id"));
+
+            Terminanfrage anfrage;
+
+            try {
+                anfrage = terminVerwaltung.anfrageZurueckziehen(
+                        anfrageId, nutzer.getId()
+                );
+            } catch (SecurityException e) {
+                // Angemeldet, aber fremde Anfrage: 403 statt 401
+                throw new ForbiddenResponse(e.getMessage());
+            }
+
+            ctx.json(terminAntwort(anfrage));
+        });
+
         // Vermittler sieht alle Anfragen zu einem Tier
         app.get("/api/tiere/{id}/termine", ctx -> {
 
@@ -495,10 +531,15 @@ public class App {
     // Nur die nötigen Daten der Anfrage an das Frontend senden
     private static TerminAntwort terminAntwort(Terminanfrage anfrage) {
 
+        Tier tier = repository.finden(anfrage.getTierId());
+        Nutzer interessent = nutzerRepository.finden(anfrage.getNutzerId());
         return new TerminAntwort(
                 anfrage.getId(),
                 anfrage.getTierId(),
+                tier == null ? null : tier.getName(),
                 anfrage.getNutzerId(),
+                interessent == null ? null : interessent.getName(),
+                interessent == null ? null : interessent.getInteressentenprofil(),
                 anfrage.getWunschtermin().toString(),
                 anfrage.getStatus()
         );
@@ -506,6 +547,29 @@ public class App {
 
     // Beispieldaten für die Tierverwaltung
     private static void beispieldatenAnlegen() {
+
+        // Demo-Vermittler zuerst anlegen: bekommt die ID 1,
+        // der die Beispieltiere unten gehören
+        Nutzer vermittler = nutzerVerwaltung.registrieren(
+                "Tierheim Sonnenschein",
+                "vermittler@petmatch.test",
+                "demo1234",
+                Rolle.VERMITTLER
+        );
+        vermittler.vermittlerprofilErstellen(true, "Tierheim Sonnenschein");
+
+        // Demo-Interessent mit ausgefülltem Profil
+        Nutzer interessent = nutzerVerwaltung.registrieren(
+                "Anna Beispiel",
+                "interessent@petmatch.test",
+                "demo1234",
+                Rolle.INTERESSENT
+        );
+        interessent.interessentenprofilErstellen(
+                "Ich habe Erfahrung mit Hunden und Katzen.",
+                "Hamburg",
+                "Haus mit Garten"
+        );
 
         repository.speichern(
             new Tier(

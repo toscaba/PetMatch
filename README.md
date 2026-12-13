@@ -1,6 +1,19 @@
 # PetMatch
 Eine Anwendung, die Tierheime bei der Vermittlung von Tieren unterstützt und passende Interessenten findet.
 
+# Demo-Konten
+
+Beim Start legt die Anwendung zwei Konten an (alle Daten liegen nur im Speicher und sind nach einem Neustart zurückgesetzt):
+
+| Rolle       | E-Mail                    | Passwort   |
+|-------------|---------------------------|------------|
+| Vermittler  | vermittler@petmatch.test  | demo1234   |
+| Interessent | interessent@petmatch.test | demo1234   |
+
+Die Anwendung startet über `de.petmatch.App` und läuft dann auf http://localhost:7070.
+
+______________
+
 # Git-Handout für Anfänger
 
 Dieses Handout erklärt die wichtigsten Grundlagen von Git
