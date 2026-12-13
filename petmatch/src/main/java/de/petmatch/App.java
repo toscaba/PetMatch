@@ -145,9 +145,17 @@ public class App {
 
     private static void tierRoutenRegistrieren(Javalin app) {
 
-        app.get("/api/tiere", ctx ->
-            ctx.json(repository.alle())
-        );
+        // Vermittler sieht in der Verwaltung nur seine eigenen Tiere
+        app.get("/api/tiere", ctx -> {
+
+            Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
+
+            ctx.json(
+                    repository.alle().stream()
+                            .filter(tier -> tier.gehoertZu(vermittler.getId()))
+                            .toList()
+            );
+        });
 
         // Nur Tiere, die noch zu vermitteln sind
         app.get("/api/tiere/verfuegbar", ctx ->
@@ -160,11 +168,13 @@ public class App {
 
         app.post("/api/tiere", ctx -> {
 
+            Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
+
             TierDaten d = ctx.bodyAsClass(TierDaten.class);
 
             Tier tier = new Tier(
-                repository.naechsteId(),
-                1L,
+                    repository.naechsteId(),
+                    vermittler.getId(),
                 d.name(),
                 d.tierart(),
                 d.rasse(),
@@ -381,9 +391,11 @@ public class App {
         // Vermittler sieht alle Anfragen zu einem Tier
         app.get("/api/tiere/{id}/termine", ctx -> {
 
-            rollePruefen(ctx, Rolle.VERMITTLER);
+            Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
 
             long tierId = Long.parseLong(ctx.pathParam("id"));
+
+            eigenesTierFinden(vermittler, tierId);
 
             ctx.json(
                     terminanfrageRepository.findenNachTier(tierId).stream()
@@ -395,9 +407,11 @@ public class App {
         // Vermittler bestätigt eine Anfrage, das Tier wird reserviert
         app.post("/api/termine/{id}/bestaetigen", ctx -> {
 
-            rollePruefen(ctx, Rolle.VERMITTLER);
+            Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
 
             Terminanfrage anfrage = terminanfrageFinden(ctx);
+
+            eigenesTierFinden(vermittler, anfrage.getTierId());
 
             terminVerwaltung.anfrageBestaetigen(anfrage.getId());
 
@@ -407,9 +421,11 @@ public class App {
         // Vermittler lehnt eine Anfrage ab
         app.post("/api/termine/{id}/ablehnen", ctx -> {
 
-            rollePruefen(ctx, Rolle.VERMITTLER);
+            Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
 
             Terminanfrage anfrage = terminanfrageFinden(ctx);
+
+            eigenesTierFinden(vermittler, anfrage.getTierId());
 
             anfrage.ablehnen();
             terminanfrageRepository.speichern(anfrage);
@@ -464,20 +480,33 @@ public class App {
             nutzer.getVermittlerprofil()
         );
     }
+    // Sucht das Tier und prüft, ob es dem angemeldeten Vermittler gehört
+    private static Tier eigenesTierFinden(Nutzer vermittler, long tierId) {
 
-    // Sucht das Tier zur ID und führt die Aktion aus
-    private static void aktion(
-        Context ctx,
-        Consumer<Tier> aktion
-    ) {
-
-        long id = Long.parseLong(ctx.pathParam("id"));
-
-        Tier tier = repository.finden(id);
+        Tier tier = repository.finden(tierId);
 
         if (tier == null) {
             throw new NotFoundResponse("Tier nicht gefunden.");
         }
+
+        if (!tier.gehoertZu(vermittler.getId())) {
+            throw new ForbiddenResponse("Das ist nicht dein Tier.");
+        }
+
+        return tier;
+    }
+
+    // Prüft Rolle und Besitzer, dann führt die Aktion am Tier aus
+    private static void aktion(
+            Context ctx,
+            Consumer<Tier> aktion
+    ) {
+
+        Nutzer vermittler = rollePruefen(ctx, Rolle.VERMITTLER);
+
+        long id = Long.parseLong(ctx.pathParam("id"));
+
+        Tier tier = eigenesTierFinden(vermittler, id);
 
         aktion.accept(tier);
 

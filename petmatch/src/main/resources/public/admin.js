@@ -1,6 +1,6 @@
 // Die Verwaltung ist nur für Vermittler gedacht.
-// Hinweis: Das ist nur eine Ansicht. Die Tier-Endpunkte selbst sind
-// im Backend noch nicht geschützt (eigener späterer Schritt).
+// Das Backend prüft Rolle und Besitzer zusätzlich selbst.
+
 if (holeNutzer()?.rolle !== "VERMITTLER") {
   window.location.href = "index.html";
 }
@@ -20,7 +20,7 @@ const BESCHRIFTUNG = {
 };
 
 async function ladeTiere() {
-  const antwort = await fetch("/api/tiere");
+  const antwort = await apiFetch("/api/tiere");
   const tiere = await antwort.json();
   const liste = document.getElementById("tierListe");
   liste.innerHTML = "";
@@ -139,7 +139,7 @@ async function anfrageBearbeiten(anfrageId, aktion) {
 
 
 async function ausfuehren(id, aktion) {
-  const antwort = await fetch(`/api/tiere/${id}/${aktion}`, { method: "POST" });
+  const antwort = await apiFetch(`/api/tiere/${id}/${aktion}`, { method: "POST" });
   if (!antwort.ok) alert(await antwort.text());
   ladeTiere();
 }
@@ -150,9 +150,8 @@ document.getElementById("tierFormular").onsubmit = async (event) => {
   const daten = Object.fromEntries(new FormData(formular));
   daten.alter = Number(daten.alter);
 
-  const antwort = await fetch("/api/tiere", {
+  const antwort = await apiFetch("/api/tiere", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(daten),
   });
   if (!antwort.ok) {

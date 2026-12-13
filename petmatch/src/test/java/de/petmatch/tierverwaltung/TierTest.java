@@ -337,6 +337,32 @@ class TierTest {
         assertEquals("Labrador", tier.getRasse());
     }
 
+    // TEST 21: Ein Tier gehört dem Vermittler, der es eingestellt hat.
+    @Test
+    void testTierGehoertEigenemVermittler() {
+        Tier tier = neuesTier(); // nutzerId 10
+
+        assertTrue(tier.gehoertZu(10L));
+    }
+
+
+    // TEST 22: Ein Tier gehört keinem anderen Vermittler.
+    @Test
+    void testTierGehoertNichtFremdemVermittler() {
+        Tier tier = neuesTier();
+
+        assertFalse(tier.gehoertZu(11L));
+    }
+
+
+    // TEST 23: Ohne angemeldeten Vermittler (null) gehört das Tier niemandem.
+    @Test
+    void testTierGehoertNichtNull() {
+        Tier tier = neuesTier();
+
+        assertFalse(tier.gehoertZu(null));
+    }
+
 
     // Hilfsmethode: Erstellt ein gültiges Standard-Tier.
     private Tier neuesTier() {

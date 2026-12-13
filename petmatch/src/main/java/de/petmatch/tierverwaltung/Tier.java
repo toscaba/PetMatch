@@ -1,6 +1,8 @@
 
 package de.petmatch.tierverwaltung;
 
+import java.util.Objects;
+
 public class Tier {
 
     // Attribute entsprechend dem Domänenmodell
@@ -65,6 +67,11 @@ public class Tier {
 
     public Long getNutzerId() {
         return nutzerId;
+    }
+
+    // Prüft, ob das Tier diesem Vermittler gehört
+    public boolean gehoertZu(Long vermittlerId) {
+        return Objects.equals(nutzerId, vermittlerId);
     }
 
     public String getName() {
