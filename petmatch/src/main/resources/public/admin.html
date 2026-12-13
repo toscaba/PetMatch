@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav><a href="index.html">Zur Startseite</a></nav>
+<nav id="navigation"></nav>
   <h1>PetMatch – Verwaltung</h1>
 
   <h2>Neues Tier</h2>
@@ -30,6 +30,19 @@
     <tbody id="tierListe"></tbody>
   </table>
 
+<section id="anfragenBereich" hidden>
+  <h2 id="anfragenTitel">Anfragen</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>Interessent</th><th>Profil</th><th>Wunschtermin</th>
+      <th>Status</th><th>Aktionen</th>
+    </tr>
+    </thead>
+    <tbody id="anfragenListe"></tbody>
+  </table>
+</section>
+  <script src="auth.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

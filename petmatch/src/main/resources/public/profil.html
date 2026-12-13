@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>PetMatch – Profil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navigation"></nav>
+<h1>Mein Profil</h1>
+
+<p id="meldung"></p>
+
+<h2>Meine Daten</h2>
+<form id="datenFormular">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="E-Mail" required>
+    <button type="submit">Speichern</button>
+</form>
+
+<!-- Nur für Interessenten -->
+<section id="interessentBereich" hidden>
+    <h2>Über mich</h2>
+    <form id="interessentFormular">
+        <textarea name="ueberMich" placeholder="Erzähl etwas über dich und deine Erfahrung mit Tieren"></textarea>
+        <input name="wohnort" placeholder="Wohnort" required>
+        <input name="wohnsituation" placeholder="Wohnsituation (z. B. Wohnung mit Balkon)" required>
+        <button type="submit">Profil speichern</button>
+    </form>
+
+    <h2>Meine Terminanfragen</h2>
+    <table>
+        <thead>
+        <tr><th>Tier</th><th>Wunschtermin</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="anfragenListe"></tbody>
+    </table>
+</section>
+
+<!-- Nur für Vermittler -->
+<section id="vermittlerBereich" hidden>
+    <h2>Vermittlerprofil</h2>
+    <form id="vermittlerFormular">
+        <label class="checkbox">
+            <input name="istTierheim" type="checkbox"> Ich vermittle für ein Tierheim
+        </label>
+        <input name="tierheimName" placeholder="Name des Tierheims">
+        <button type="submit">Profil speichern</button>
+    </form>
+</section>
+
+<script src="auth.js"></script>
+<script src="profil.js"></script>
+</body>
+</html>

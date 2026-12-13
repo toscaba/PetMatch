@@ -6,6 +6,7 @@ import de.petmatch.tierverwaltung.TierStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -145,5 +146,48 @@ class TerminVerwaltungTest {
                 verwaltung.anfrageBestaetigen(vonBen.getId())
         );
         assertEquals(TerminStatus.ANGEFRAGT, vonBen.getStatus());
+    }
+    // TEST 11: Ein Nutzer sieht nur seine eigenen Anfragen.
+    @Test
+    void meineAnfragenLiefertNurEigeneAnfragen() {
+        Terminanfrage vonAnna = verwaltung.anfrageStellen(5L, ANNA, MORGEN);
+        verwaltung.anfrageStellen(5L, BEN, MORGEN);
+
+        assertEquals(List.of(vonAnna), verwaltung.meineAnfragen(ANNA));
+    }
+
+
+    // TEST 12: Eine eigene offene Anfrage kann zurückgezogen werden.
+    @Test
+    void eigeneAnfrageKannZurueckgezogenWerden() {
+        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);
+
+        verwaltung.anfrageZurueckziehen(anfrage.getId(), ANNA);
+
+        assertEquals(TerminStatus.ZURUECKGEZOGEN, anfrage.getStatus());
+    }
+
+
+    // TEST 13: Eine fremde Anfrage kann nicht zurückgezogen werden.
+    @Test
+    void fremdeAnfrageKannNichtZurueckgezogenWerden() {
+        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);
+
+        assertThrows(SecurityException.class, () ->
+                verwaltung.anfrageZurueckziehen(anfrage.getId(), BEN)
+        );
+        assertEquals(TerminStatus.ANGEFRAGT, anfrage.getStatus());
+    }
+
+
+    // TEST 14: Eine bestätigte Anfrage kann nicht mehr zurückgezogen werden.
+    @Test
+    void bestaetigteAnfrageKannNichtZurueckgezogenWerden() {
+        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);
+        verwaltung.anfrageBestaetigen(anfrage.getId());
+
+        assertThrows(IllegalStateException.class, () ->
+                verwaltung.anfrageZurueckziehen(anfrage.getId(), ANNA)
+        );
     }
 }

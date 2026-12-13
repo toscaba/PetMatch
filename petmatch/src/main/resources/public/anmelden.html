@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>PetMatch – Anmelden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navigation"></nav>
+<h1>Anmelden</h1>
+
+<p id="meldung"></p>
+
+<form id="anmeldeFormular">
+    <input name="email" type="email" placeholder="E-Mail" required>
+    <input name="passwort" type="password" placeholder="Passwort" required>
+    <button type="submit">Anmelden</button>
+</form>
+
+<h2>Noch kein Konto? Registrieren</h2>
+<form id="registrierFormular">
+    <input name="name" placeholder="Name" required>
+    <input name="email" type="email" placeholder="E-Mail" required>
+    <input name="passwort" type="password" placeholder="Passwort (mind. 8 Zeichen)"
+           minlength="8" required>
+    <select name="rolle" required>
+        <option value="INTERESSENT">Ich suche ein Tier</option>
+        <option value="VERMITTLER">Ich vermittle Tiere</option>
+    </select>
+    <button type="submit">Registrieren</button>
+</form>
+
+<script src="auth.js"></script>
+<script src="anmelden.js"></script>
+</body>
+</html>
