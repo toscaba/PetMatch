@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NutzerVerwaltung.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">NutzerVerwaltung.java</span></div><h1>NutzerVerwaltung.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+public class NutzerVerwaltung {
+
+    private final NutzerRepository repository;
+    private final Sitzungsverwaltung sitzungsverwaltung;
+
+<span class="fc" id="L8">    public NutzerVerwaltung(NutzerRepository repository) {</span>
+<span class="fc" id="L9">        this.repository = repository;</span>
+<span class="fc" id="L10">        this.sitzungsverwaltung = new Sitzungsverwaltung();</span>
+<span class="fc" id="L11">    }</span>
+
+    public Nutzer registrieren(
+            String name,
+            String email,
+            String passwort,
+            Rolle rolle) {
+
+<span class="fc" id="L19">        Nutzer nutzer = new Nutzer(</span>
+<span class="fc" id="L20">                repository.naechsteId(),</span>
+                name,
+                email,
+                passwort,
+                rolle
+        );
+
+<span class="fc" id="L27">        repository.speichern(nutzer);</span>
+
+<span class="fc" id="L29">        return nutzer;</span>
+    }
+
+    public String anmelden(String email, String passwort) {
+
+<span class="fc bfc" id="L34" title="All 6 branches covered.">        if (email == null || email.isBlank()</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">                || passwort == null || passwort.isEmpty()) {</span>
+
+<span class="fc" id="L37">            throw new IllegalArgumentException(</span>
+                    &quot;E-Mail-Adresse oder Passwort ungueltig.&quot;
+            );
+        }
+
+<span class="fc" id="L42">        Nutzer nutzer = repository.findenNachEmail(email);</span>
+
+<span class="fc bfc" id="L44" title="All 4 branches covered.">        if (nutzer == null || !nutzer.passwortPruefen(passwort)) {</span>
+
+<span class="fc" id="L46">            throw new IllegalArgumentException(</span>
+                    &quot;E-Mail-Adresse oder Passwort ungueltig.&quot;
+            );
+        }
+
+<span class="fc" id="L51">        return sitzungsverwaltung.sitzungErstellen(</span>
+<span class="fc" id="L52">                nutzer.getId()</span>
+        );
+    }
+
+    public void abmelden(String token) {
+<span class="fc" id="L57">        sitzungsverwaltung.sitzungBeenden(token);</span>
+<span class="fc" id="L58">    }</span>
+
+    public Nutzer angemeldetenNutzerErmitteln(String token) {
+
+<span class="fc" id="L62">        Long nutzerId = sitzungsverwaltung.nutzerErmitteln(token);</span>
+
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (nutzerId == null) {</span>
+<span class="fc" id="L65">            return null;</span>
+        }
+
+<span class="fc" id="L68">        return repository.finden(nutzerId);</span>
+    }
+
+    private Nutzer angemeldetenNutzerPruefen(String token) {
+
+<span class="fc" id="L73">        Nutzer nutzer = angemeldetenNutzerErmitteln(token);</span>
+
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (nutzer == null) {</span>
+<span class="fc" id="L76">            throw new SecurityException(</span>
+                    &quot;Anmeldung erforderlich.&quot;
+            );
+        }
+
+<span class="fc" id="L81">        return nutzer;</span>
+    }
+
+    public Nutzer datenAendern(
+            String token,
+            String name,
+            String email) {
+
+<span class="fc" id="L89">        Nutzer nutzer = angemeldetenNutzerPruefen(token);</span>
+
+<span class="fc" id="L91">        repository.datenAendern(</span>
+<span class="fc" id="L92">                nutzer.getId(),</span>
+                name,
+                email
+        );
+
+<span class="fc" id="L97">        return nutzer;</span>
+    }
+
+    public Nutzer interessentenprofilBearbeiten(
+            String token,
+            String ueberMich,
+            String wohnort,
+            String wohnsituation) {
+
+<span class="fc" id="L106">        Nutzer nutzer = angemeldetenNutzerPruefen(token);</span>
+
+<span class="fc" id="L108">        nutzer.interessentenprofilBearbeiten(</span>
+                ueberMich,
+                wohnort,
+                wohnsituation
+        );
+
+<span class="fc" id="L114">        return nutzer;</span>
+    }
+
+    public Nutzer vermittlerprofilBearbeiten(
+            String token,
+            boolean istTierheim,
+            String tierheimName) {
+
+<span class="fc" id="L122">        Nutzer nutzer = angemeldetenNutzerPruefen(token);</span>
+
+<span class="fc" id="L124">        nutzer.vermittlerprofilBearbeiten(</span>
+                istTierheim,
+                tierheimName
+        );
+
+<span class="fc" id="L129">        return nutzer;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

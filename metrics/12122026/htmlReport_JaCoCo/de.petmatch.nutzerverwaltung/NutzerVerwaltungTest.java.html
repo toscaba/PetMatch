@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NutzerVerwaltungTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.nutzerverwaltung</a> &gt; <span class="el_source">NutzerVerwaltungTest.java</span></div><h1>NutzerVerwaltungTest.java</h1><pre class="source lang-java linenums">package de.petmatch.nutzerverwaltung;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L6">class NutzerVerwaltungTest {</span>
+
+    @Test
+    void interessentKannSichRegistrieren() {
+<span class="fc" id="L10">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L11">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L13">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L20">        assertNotNull(nutzer);</span>
+<span class="fc" id="L21">        assertEquals(1L, nutzer.getId());</span>
+<span class="fc" id="L22">        assertEquals(&quot;Max Mustermann&quot;, nutzer.getName());</span>
+<span class="fc" id="L23">        assertEquals(&quot;max@example.com&quot;, nutzer.getEmail());</span>
+<span class="fc" id="L24">        assertEquals(Rolle.INTERESSENT, nutzer.getRolle());</span>
+<span class="fc" id="L25">    }</span>
+
+    @Test
+    void vermittlerKannSichRegistrieren() {
+<span class="fc" id="L29">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L30">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L32">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Tierheim Regensburg&quot;,
+                &quot;tierheim@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.VERMITTLER
+        );
+
+<span class="fc" id="L39">        assertNotNull(nutzer);</span>
+<span class="fc" id="L40">        assertEquals(Rolle.VERMITTLER, nutzer.getRolle());</span>
+<span class="fc" id="L41">    }</span>
+
+    @Test
+    void registrierterNutzerWirdGespeichert() {
+<span class="fc" id="L45">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L46">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L48">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L55">        assertEquals(nutzer, repository.finden(nutzer.getId()));</span>
+<span class="fc" id="L56">        assertEquals(1, repository.alle().size());</span>
+<span class="fc" id="L57">    }</span>
+
+    @Test
+    void registrierteNutzerErhaltenUnterschiedlicheIds() {
+<span class="fc" id="L61">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L62">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L64">        Nutzer nutzer1 = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L71">        Nutzer nutzer2 = verwaltung.registrieren(</span>
+                &quot;Anna Musterfrau&quot;,
+                &quot;anna@example.com&quot;,
+                &quot;Test5678!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L78">        assertNotEquals(nutzer1.getId(), nutzer2.getId());</span>
+<span class="fc" id="L79">        assertEquals(2, repository.alle().size());</span>
+<span class="fc" id="L80">    }</span>
+
+    @Test
+    void registrierungMitUngueltigerEmailWirdAbgelehnt() {
+<span class="fc" id="L84">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L85">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L87">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L89">                () -&gt; verwaltung.registrieren(</span>
+                        &quot;Max Mustermann&quot;,
+                        &quot;ungueltig&quot;,
+                        &quot;Test1234!&quot;,
+                        Rolle.INTERESSENT
+                )
+        );
+
+<span class="fc" id="L97">        assertTrue(repository.alle().isEmpty());</span>
+<span class="fc" id="L98">    }</span>
+
+    @Test
+    void registrierungMitZuKurzemPasswortWirdAbgelehnt() {
+<span class="fc" id="L102">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L103">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L105">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L107">                () -&gt; verwaltung.registrieren(</span>
+                        &quot;Max Mustermann&quot;,
+                        &quot;max@example.com&quot;,
+                        &quot;abc&quot;,
+                        Rolle.INTERESSENT
+                )
+        );
+
+<span class="fc" id="L115">        assertTrue(repository.alle().isEmpty());</span>
+<span class="fc" id="L116">    }</span>
+
+    @Test
+    void doppelteRegistrierungWirdAbgelehnt() {
+<span class="fc" id="L120">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L121">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L123">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L130">        assertThrows(</span>
+                IllegalStateException.class,
+<span class="nc" id="L132">                () -&gt; verwaltung.registrieren(</span>
+                        &quot;Anderer Nutzer&quot;,
+                        &quot;max@example.com&quot;,
+                        &quot;Test5678!&quot;,
+                        Rolle.VERMITTLER
+                )
+        );
+
+<span class="fc" id="L140">        assertEquals(1, repository.alle().size());</span>
+<span class="fc" id="L141">    }</span>
+
+    @Test
+    void registriertesPasswortKannGeprueftWerden() {
+<span class="fc" id="L145">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L146">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L148">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L155">        assertTrue(nutzer.passwortPruefen(&quot;Test1234!&quot;));</span>
+<span class="fc" id="L156">        assertFalse(nutzer.passwortPruefen(&quot;Falsch123!&quot;));</span>
+<span class="fc" id="L157">    }</span>
+
+        @Test
+    void registrierterNutzerKannSichAnmelden() {
+<span class="fc" id="L161">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L162">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L164">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L171">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L176">        assertNotNull(token);</span>
+<span class="fc" id="L177">        assertFalse(token.isBlank());</span>
+<span class="fc" id="L178">    }</span>
+
+    @Test
+    void anmeldungMitFalschemPasswortWirdAbgelehnt() {
+<span class="fc" id="L182">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L183">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L185">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L192">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L194">                () -&gt; verwaltung.anmelden(</span>
+                        &quot;max@example.com&quot;,
+                        &quot;Falsch123!&quot;
+                )
+        );
+<span class="fc" id="L199">    }</span>
+
+    @Test
+    void anmeldungMitUnbekannterEmailWirdAbgelehnt() {
+<span class="fc" id="L203">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L204">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L206">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L208">                () -&gt; verwaltung.anmelden(</span>
+                        &quot;unbekannt@example.com&quot;,
+                        &quot;Test1234!&quot;
+                )
+        );
+<span class="fc" id="L213">    }</span>
+
+    @Test
+    void anmeldungOhneEmailWirdAbgelehnt() {
+<span class="fc" id="L217">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L218">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L220">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L222">                () -&gt; verwaltung.anmelden(null, &quot;Test1234!&quot;)</span>
+        );
+<span class="fc" id="L224">    }</span>
+
+    @Test
+    void anmeldungOhnePasswortWirdAbgelehnt() {
+<span class="fc" id="L228">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L229">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L231">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L238">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L240">                () -&gt; verwaltung.anmelden(&quot;max@example.com&quot;, null)</span>
+        );
+<span class="fc" id="L242">    }</span>
+
+    @Test
+    void anmeldungIgnoriertGrossKleinschreibungDerEmail() {
+<span class="fc" id="L246">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L247">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L249">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L256">        String token = verwaltung.anmelden(</span>
+                &quot;MAX@EXAMPLE.COM&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L261">        assertNotNull(token);</span>
+<span class="fc" id="L262">    }</span>
+
+    @Test
+    void angemeldeterNutzerKannErmitteltWerden() {
+<span class="fc" id="L266">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L267">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L269">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L276">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L281">        assertEquals(</span>
+                nutzer,
+<span class="fc" id="L283">                verwaltung.angemeldetenNutzerErmitteln(token)</span>
+        );
+<span class="fc" id="L285">    }</span>
+
+    @Test
+    void nutzerKannSichAbmelden() {
+<span class="fc" id="L289">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L290">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L292">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L299">        String token = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L304">        verwaltung.abmelden(token);</span>
+
+<span class="fc" id="L306">        assertNull(</span>
+<span class="fc" id="L307">                verwaltung.angemeldetenNutzerErmitteln(token)</span>
+        );
+<span class="fc" id="L309">    }</span>
+
+    @Test
+    void ungueltigesTokenLiefertKeinenNutzer() {
+<span class="fc" id="L313">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L314">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L316">        assertNull(</span>
+<span class="fc" id="L317">                verwaltung.angemeldetenNutzerErmitteln(</span>
+                        &quot;ungueltiges-token&quot;
+                )
+        );
+<span class="fc" id="L321">    }</span>
+
+    @Test
+    void nutzerKannSichNachAbmeldungErneutAnmelden() {
+<span class="fc" id="L325">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L326">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L328">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L335">        String token1 = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L340">        verwaltung.abmelden(token1);</span>
+
+<span class="fc" id="L342">        String token2 = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L347">        assertNotEquals(token1, token2);</span>
+
+<span class="fc" id="L349">        assertNull(</span>
+<span class="fc" id="L350">                verwaltung.angemeldetenNutzerErmitteln(token1)</span>
+        );
+
+<span class="fc" id="L353">        assertEquals(</span>
+                nutzer,
+<span class="fc" id="L355">                verwaltung.angemeldetenNutzerErmitteln(token2)</span>
+        );
+<span class="fc" id="L357">    }</span>
+
+        @Test
+    void ungueltigeZugangsdatenErzeugenGleicheFehlermeldung() {
+<span class="fc" id="L361">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L362">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L364">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L371">        IllegalArgumentException falschesPasswort = assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L373">                () -&gt; verwaltung.anmelden(</span>
+                        &quot;max@example.com&quot;, &quot;Falsch123!&quot;
+                )
+        );
+
+<span class="fc" id="L378">        IllegalArgumentException unbekannteEmail = assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L380">                () -&gt; verwaltung.anmelden(</span>
+                        &quot;unbekannt@example.com&quot;, &quot;Test1234!&quot;
+                )
+        );
+
+<span class="fc" id="L385">        assertEquals(</span>
+<span class="fc" id="L386">                falschesPasswort.getMessage(),</span>
+<span class="fc" id="L387">                unbekannteEmail.getMessage()</span>
+        );
+<span class="fc" id="L389">    }</span>
+
+    @Test
+    void anmeldungMitLeererEmailWirdAbgelehnt() {
+<span class="fc" id="L393">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L394">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L396">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L398">                () -&gt; verwaltung.anmelden(&quot;&quot;, &quot;Test1234!&quot;)</span>
+        );
+<span class="fc" id="L400">    }</span>
+
+    @Test
+    void anmeldungMitLeeremPasswortWirdAbgelehnt() {
+<span class="fc" id="L404">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L405">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L407">        verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L414">        assertThrows(</span>
+                IllegalArgumentException.class,
+<span class="nc" id="L416">                () -&gt; verwaltung.anmelden(&quot;max@example.com&quot;, &quot;&quot;)</span>
+        );
+<span class="fc" id="L418">    }</span>
+
+    @Test
+    void fehlendesTokenLiefertKeinenNutzer() {
+<span class="fc" id="L422">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L423">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L425">        assertNull(</span>
+<span class="fc" id="L426">                verwaltung.angemeldetenNutzerErmitteln(null)</span>
+        );
+<span class="fc" id="L428">    }</span>
+
+    @Test
+    void abmeldungOhneTokenVerursachtKeinenFehler() {
+<span class="fc" id="L432">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L433">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L435">        assertDoesNotThrow(</span>
+<span class="fc" id="L436">                () -&gt; verwaltung.abmelden(null)</span>
+        );
+<span class="fc" id="L438">    }</span>
+
+    @Test
+    void mehrereAnmeldungenSindUnabhaengig() {
+<span class="fc" id="L442">        NutzerRepository repository = new NutzerRepository();</span>
+<span class="fc" id="L443">        NutzerVerwaltung verwaltung = new NutzerVerwaltung(repository);</span>
+
+<span class="fc" id="L445">        Nutzer nutzer = verwaltung.registrieren(</span>
+                &quot;Max Mustermann&quot;,
+                &quot;max@example.com&quot;,
+                &quot;Test1234!&quot;,
+                Rolle.INTERESSENT
+        );
+
+<span class="fc" id="L452">        String token1 = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L456">        String token2 = verwaltung.anmelden(</span>
+                &quot;max@example.com&quot;, &quot;Test1234!&quot;
+        );
+
+<span class="fc" id="L460">        assertNotEquals(token1, token2);</span>
+
+<span class="fc" id="L462">        assertEquals(</span>
+                nutzer,
+<span class="fc" id="L464">                verwaltung.angemeldetenNutzerErmitteln(token1)</span>
+        );
+
+<span class="fc" id="L467">        assertEquals(</span>
+                nutzer,
+<span class="fc" id="L469">                verwaltung.angemeldetenNutzerErmitteln(token2)</span>
+        );
+
+<span class="fc" id="L472">        verwaltung.abmelden(token1);</span>
+
+<span class="fc" id="L474">        assertNull(</span>
+<span class="fc" id="L475">                verwaltung.angemeldetenNutzerErmitteln(token1)</span>
+        );
+
+<span class="fc" id="L478">        assertEquals(</span>
+                nutzer,
+<span class="fc" id="L480">                verwaltung.angemeldetenNutzerErmitteln(token2)</span>
+        );
+<span class="fc" id="L482">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

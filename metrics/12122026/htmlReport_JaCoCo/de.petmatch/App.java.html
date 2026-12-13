@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package de.petmatch;
+
+import de.petmatch.tierverwaltung.Tier;
+import de.petmatch.tierverwaltung.TierRepository;
+import de.petmatch.tierverwaltung.TierVerwaltung;
+
+import de.petmatch.nutzerverwaltung.Nutzer;
+import de.petmatch.nutzerverwaltung.NutzerRepository;
+import de.petmatch.nutzerverwaltung.NutzerVerwaltung;
+import de.petmatch.nutzerverwaltung.Rolle;
+
+import de.petmatch.terminvermittlung.Terminanfrage;
+import de.petmatch.terminvermittlung.TerminanfrageRepository;
+import de.petmatch.terminvermittlung.TerminStatus;
+import de.petmatch.terminvermittlung.TerminVerwaltung;
+
+import io.javalin.Javalin;
+import io.javalin.http.Context;
+import io.javalin.http.ForbiddenResponse;
+import io.javalin.http.NotFoundResponse;
+import io.javalin.http.staticfiles.Location;
+
+import java.util.function.Consumer;
+import java.util.Map;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
+
+<span class="nc" id="L28">public class App {</span>
+
+    // Daten aus dem Formular für ein neues Tier
+<span class="nc" id="L31">    record TierDaten(</span>
+        String name,
+        String tierart,
+        String rasse,
+        int alter,
+        String charakter
+    ) {}
+
+    // Daten für die Registrierung
+<span class="nc" id="L40">    record RegistrierungsDaten(</span>
+        String name,
+        String email,
+        String passwort,
+        Rolle rolle
+    ) {}
+
+    // Daten für die Anmeldung
+<span class="nc" id="L48">    record AnmeldeDaten(</span>
+        String email,
+        String passwort
+    ) {}
+
+    // Daten für die Bearbeitung eines Nutzers
+<span class="nc" id="L54">    record NutzerDaten(</span>
+        String name,
+        String email
+    ) {}
+
+    // Daten für das Interessentenprofil
+<span class="nc" id="L60">    record InteressentenprofilDaten(</span>
+        String ueberMich,
+        String wohnort,
+        String wohnsituation
+    ) {}
+
+    // Daten für das Vermittlerprofil
+<span class="nc" id="L67">    record VermittlerprofilDaten(</span>
+        boolean istTierheim,
+        String tierheimName
+    ) {}
+
+    // Antwortobjekt ohne Passwort oder Passwort-Hash
+<span class="nc" id="L73">    record NutzerAntwort(</span>
+        Long id,
+        String name,
+        String email,
+        Rolle rolle,
+        de.petmatch.nutzerverwaltung.Interessentenprofil interessentenprofil,
+        de.petmatch.nutzerverwaltung.Vermittlerprofil vermittlerprofil
+    ) {}
+
+    // Daten aus dem Formular für eine Terminanfrage
+<span class="nc" id="L83">    record TerminDaten(</span>
+            Long tierId,
+            String wunschtermin
+    ) {}
+
+    // Antwortobjekt für eine Terminanfrage
+<span class="nc" id="L89">    record TerminAntwort(</span>
+            Long id,
+            Long tierId,
+            String tierName,
+            Long nutzerId,
+            String interessentName,
+            de.petmatch.nutzerverwaltung.Interessentenprofil interessentenprofil,
+            String wunschtermin,
+            TerminStatus status
+    ) {}
+
+    // Repositories und Nutzerverwaltung
+<span class="nc" id="L101">    private static final TierRepository repository =</span>
+        new TierRepository();
+
+<span class="nc" id="L104">    private static final NutzerRepository nutzerRepository =</span>
+        new NutzerRepository();
+
+<span class="nc" id="L107">    private static final NutzerVerwaltung nutzerVerwaltung =</span>
+        new NutzerVerwaltung(nutzerRepository);
+
+    // Terminvermittlung: nutzt dasselbe TierRepository wie die Tierverwaltung
+<span class="nc" id="L111">    private static final TerminanfrageRepository terminanfrageRepository =</span>
+            new TerminanfrageRepository();
+
+<span class="nc" id="L114">    private static final TerminVerwaltung terminVerwaltung =</span>
+            new TerminVerwaltung(terminanfrageRepository, repository);
+
+    public static void main(String[] args) {
+
+<span class="nc" id="L119">        beispieldatenAnlegen();</span>
+
+<span class="nc" id="L121">        Javalin app = Javalin.create(config -&gt;</span>
+<span class="nc" id="L122">            config.staticFiles.add(&quot;/public&quot;, Location.CLASSPATH)</span>
+        );
+
+<span class="nc" id="L125">        tierRoutenRegistrieren(app);</span>
+<span class="nc" id="L126">        nutzerRoutenRegistrieren(app);</span>
+<span class="nc" id="L127">        terminRoutenRegistrieren(app);</span>
+
+        // Fehlerbehandlung
+<span class="nc" id="L130">        app.exception(IllegalArgumentException.class,</span>
+<span class="nc" id="L131">            (e, ctx) -&gt; ctx.status(400).result(e.getMessage()));</span>
+
+<span class="nc" id="L133">        app.exception(IllegalStateException.class,</span>
+<span class="nc" id="L134">            (e, ctx) -&gt; ctx.status(409).result(e.getMessage()));</span>
+
+<span class="nc" id="L136">        app.exception(SecurityException.class,</span>
+<span class="nc" id="L137">            (e, ctx) -&gt; ctx.status(401).result(e.getMessage()));</span>
+
+<span class="nc" id="L139">        app.start(7070);</span>
+<span class="nc" id="L140">    }</span>
+
+    // ==========================================
+    // TIERVERWALTUNG
+    // ==========================================
+
+    private static void tierRoutenRegistrieren(Javalin app) {
+
+<span class="nc" id="L148">        app.get(&quot;/api/tiere&quot;, ctx -&gt;</span>
+<span class="nc" id="L149">            ctx.json(repository.alle())</span>
+        );
+
+        // Nur Tiere, die noch zu vermitteln sind
+<span class="nc" id="L153">        app.get(&quot;/api/tiere/verfuegbar&quot;, ctx -&gt;</span>
+<span class="nc" id="L154">            ctx.json(</span>
+                new TierVerwaltung(
+<span class="nc" id="L156">                    repository.alle()</span>
+<span class="nc" id="L157">                ).getVerfuegbareTiere()</span>
+            )
+        );
+
+<span class="nc" id="L161">        app.post(&quot;/api/tiere&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L163">            TierDaten d = ctx.bodyAsClass(TierDaten.class);</span>
+
+<span class="nc" id="L165">            Tier tier = new Tier(</span>
+<span class="nc" id="L166">                repository.naechsteId(),</span>
+<span class="nc" id="L167">                1L,</span>
+<span class="nc" id="L168">                d.name(),</span>
+<span class="nc" id="L169">                d.tierart(),</span>
+<span class="nc" id="L170">                d.rasse(),</span>
+<span class="nc" id="L171">                d.alter(),</span>
+<span class="nc" id="L172">                d.charakter(),</span>
+                null
+            );
+
+<span class="nc" id="L176">            repository.speichern(tier);</span>
+
+<span class="nc" id="L178">            ctx.status(201).json(tier);</span>
+<span class="nc" id="L179">        });</span>
+
+<span class="nc" id="L181">        app.post(&quot;/api/tiere/{id}/reservieren&quot;,</span>
+<span class="nc" id="L182">            ctx -&gt; aktion(ctx, Tier::reservieren));</span>
+
+<span class="nc" id="L184">        app.post(&quot;/api/tiere/{id}/freigeben&quot;,</span>
+<span class="nc" id="L185">            ctx -&gt; aktion(ctx, Tier::freigeben));</span>
+
+<span class="nc" id="L187">        app.post(&quot;/api/tiere/{id}/adoptieren&quot;,</span>
+<span class="nc" id="L188">            ctx -&gt; aktion(ctx, Tier::adoptieren));</span>
+
+<span class="nc" id="L190">        app.post(&quot;/api/tiere/{id}/loeschen&quot;,</span>
+<span class="nc" id="L191">            ctx -&gt; aktion(ctx, Tier::loeschen));</span>
+<span class="nc" id="L192">    }</span>
+
+    // ==========================================
+    // NUTZERVERWALTUNG
+    // ==========================================
+
+    private static void nutzerRoutenRegistrieren(Javalin app) {
+
+        // Registrierung
+<span class="nc" id="L201">        app.post(&quot;/api/nutzer/registrieren&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L203">            RegistrierungsDaten d =</span>
+<span class="nc" id="L204">                ctx.bodyAsClass(RegistrierungsDaten.class);</span>
+
+<span class="nc" id="L206">            Nutzer nutzer = nutzerVerwaltung.registrieren(</span>
+<span class="nc" id="L207">                d.name(),</span>
+<span class="nc" id="L208">                d.email(),</span>
+<span class="nc" id="L209">                d.passwort(),</span>
+<span class="nc" id="L210">                d.rolle()</span>
+            );
+
+<span class="nc" id="L213">            ctx.status(201).json(nutzerAntwort(nutzer));</span>
+<span class="nc" id="L214">        });</span>
+
+        // Anmeldung
+<span class="nc" id="L217">        app.post(&quot;/api/nutzer/anmelden&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L219">            AnmeldeDaten d =</span>
+<span class="nc" id="L220">                ctx.bodyAsClass(AnmeldeDaten.class);</span>
+
+            String token;
+
+            try {
+<span class="nc" id="L225">                token = nutzerVerwaltung.anmelden(</span>
+<span class="nc" id="L226">                    d.email(),</span>
+<span class="nc" id="L227">                    d.passwort()</span>
+                );
+<span class="nc" id="L229">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L230">                ctx.status(401).result(e.getMessage());</span>
+<span class="nc" id="L231">                return;</span>
+<span class="nc" id="L232">            }</span>
+
+<span class="nc" id="L234">            Nutzer nutzer =</span>
+<span class="nc" id="L235">                nutzerVerwaltung.angemeldetenNutzerErmitteln(token);</span>
+
+<span class="nc" id="L237">            ctx.json(Map.of(</span>
+                &quot;token&quot;, token,
+<span class="nc" id="L239">                &quot;nutzer&quot;, nutzerAntwort(nutzer)</span>
+            ));
+<span class="nc" id="L241">        });</span>
+
+        // Abmeldung
+<span class="nc" id="L244">        app.post(&quot;/api/nutzer/abmelden&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L246">            nutzerVerwaltung.abmelden(tokenErmitteln(ctx));</span>
+
+<span class="nc" id="L248">            ctx.status(204);</span>
+<span class="nc" id="L249">        });</span>
+
+        // Eigene Nutzerdaten abrufen
+<span class="nc" id="L252">        app.get(&quot;/api/nutzer/me&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L254">            Nutzer nutzer = angemeldetenNutzerPruefen(ctx);</span>
+
+<span class="nc" id="L256">            ctx.json(nutzerAntwort(nutzer));</span>
+<span class="nc" id="L257">        });</span>
+
+        // Eigene Nutzerdaten bearbeiten
+<span class="nc" id="L260">        app.put(&quot;/api/nutzer/me&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L262">            NutzerDaten d =</span>
+<span class="nc" id="L263">                ctx.bodyAsClass(NutzerDaten.class);</span>
+
+<span class="nc" id="L265">            Nutzer nutzer = nutzerVerwaltung.datenAendern(</span>
+<span class="nc" id="L266">                tokenErmitteln(ctx),</span>
+<span class="nc" id="L267">                d.name(),</span>
+<span class="nc" id="L268">                d.email()</span>
+            );
+
+<span class="nc" id="L271">            ctx.json(nutzerAntwort(nutzer));</span>
+<span class="nc" id="L272">        });</span>
+
+        // Interessentenprofil bearbeiten
+<span class="nc" id="L275">        app.put(&quot;/api/nutzer/me/interessentenprofil&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L277">            Nutzer nutzer = angemeldetenNutzerPruefen(ctx);</span>
+
+<span class="nc bnc" id="L279" title="All 2 branches missed.">            if (nutzer.getRolle() != Rolle.INTERESSENT) {</span>
+<span class="nc" id="L280">                ctx.status(403).result(</span>
+                    &quot;Nur Interessenten duerfen dieses Profil bearbeiten.&quot;
+                );
+<span class="nc" id="L283">                return;</span>
+            }
+
+<span class="nc" id="L286">            InteressentenprofilDaten d =</span>
+<span class="nc" id="L287">                ctx.bodyAsClass(InteressentenprofilDaten.class);</span>
+
+<span class="nc" id="L289">            Nutzer aktualisierterNutzer =</span>
+<span class="nc" id="L290">                nutzerVerwaltung.interessentenprofilBearbeiten(</span>
+<span class="nc" id="L291">                    tokenErmitteln(ctx),</span>
+<span class="nc" id="L292">                    d.ueberMich(),</span>
+<span class="nc" id="L293">                    d.wohnort(),</span>
+<span class="nc" id="L294">                    d.wohnsituation()</span>
+                );
+
+<span class="nc" id="L297">            ctx.json(nutzerAntwort(aktualisierterNutzer));</span>
+<span class="nc" id="L298">        });</span>
+
+        // Vermittlerprofil bearbeiten
+<span class="nc" id="L301">        app.put(&quot;/api/nutzer/me/vermittlerprofil&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L303">            Nutzer nutzer = angemeldetenNutzerPruefen(ctx);</span>
+
+<span class="nc bnc" id="L305" title="All 2 branches missed.">            if (nutzer.getRolle() != Rolle.VERMITTLER) {</span>
+<span class="nc" id="L306">                ctx.status(403).result(</span>
+                    &quot;Nur Vermittler duerfen dieses Profil bearbeiten.&quot;
+                );
+<span class="nc" id="L309">                return;</span>
+            }
+
+<span class="nc" id="L312">            VermittlerprofilDaten d =</span>
+<span class="nc" id="L313">                ctx.bodyAsClass(VermittlerprofilDaten.class);</span>
+
+<span class="nc" id="L315">            Nutzer aktualisierterNutzer =</span>
+<span class="nc" id="L316">                nutzerVerwaltung.vermittlerprofilBearbeiten(</span>
+<span class="nc" id="L317">                    tokenErmitteln(ctx),</span>
+<span class="nc" id="L318">                    d.istTierheim(),</span>
+<span class="nc" id="L319">                    d.tierheimName()</span>
+                );
+
+<span class="nc" id="L322">            ctx.json(nutzerAntwort(aktualisierterNutzer));</span>
+<span class="nc" id="L323">        });</span>
+<span class="nc" id="L324">    }</span>
+
+    // ==========================================
+    // TERMINVERMITTLUNG
+    // ==========================================
+
+    private static void terminRoutenRegistrieren(Javalin app) {
+
+        // Interessent stellt eine Terminanfrage
+<span class="nc" id="L333">        app.post(&quot;/api/termine&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L335">            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);</span>
+
+<span class="nc" id="L337">            TerminDaten d = ctx.bodyAsClass(TerminDaten.class);</span>
+
+<span class="nc" id="L339">            Terminanfrage anfrage = terminVerwaltung.anfrageStellen(</span>
+<span class="nc" id="L340">                    d.tierId(),</span>
+<span class="nc" id="L341">                    nutzer.getId(),</span>
+<span class="nc" id="L342">                    wunschterminLesen(d.wunschtermin())</span>
+            );
+
+<span class="nc" id="L345">            ctx.status(201).json(terminAntwort(anfrage));</span>
+<span class="nc" id="L346">        });</span>
+
+        // Interessent sieht seine eigenen Anfragen
+<span class="nc" id="L349">        app.get(&quot;/api/termine/meine&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L351">            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);</span>
+
+<span class="nc" id="L353">            ctx.json(</span>
+<span class="nc" id="L354">                    terminVerwaltung.meineAnfragen(nutzer.getId()).stream()</span>
+<span class="nc" id="L355">                            .map(App::terminAntwort)</span>
+<span class="nc" id="L356">                            .toList()</span>
+            );
+<span class="nc" id="L358">        });</span>
+
+        // Interessent zieht seine eigene Anfrage zurück
+<span class="nc" id="L361">        app.post(&quot;/api/termine/{id}/zurueckziehen&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L363">            Nutzer nutzer = rollePruefen(ctx, Rolle.INTERESSENT);</span>
+
+<span class="nc" id="L365">            long anfrageId = Long.parseLong(ctx.pathParam(&quot;id&quot;));</span>
+
+            Terminanfrage anfrage;
+
+            try {
+<span class="nc" id="L370">                anfrage = terminVerwaltung.anfrageZurueckziehen(</span>
+<span class="nc" id="L371">                        anfrageId, nutzer.getId()</span>
+                );
+<span class="nc" id="L373">            } catch (SecurityException e) {</span>
+                // Angemeldet, aber fremde Anfrage: 403 statt 401
+<span class="nc" id="L375">                throw new ForbiddenResponse(e.getMessage());</span>
+<span class="nc" id="L376">            }</span>
+
+<span class="nc" id="L378">            ctx.json(terminAntwort(anfrage));</span>
+<span class="nc" id="L379">        });</span>
+
+        // Vermittler sieht alle Anfragen zu einem Tier
+<span class="nc" id="L382">        app.get(&quot;/api/tiere/{id}/termine&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L384">            rollePruefen(ctx, Rolle.VERMITTLER);</span>
+
+<span class="nc" id="L386">            long tierId = Long.parseLong(ctx.pathParam(&quot;id&quot;));</span>
+
+<span class="nc" id="L388">            ctx.json(</span>
+<span class="nc" id="L389">                    terminanfrageRepository.findenNachTier(tierId).stream()</span>
+<span class="nc" id="L390">                            .map(App::terminAntwort)</span>
+<span class="nc" id="L391">                            .toList()</span>
+            );
+<span class="nc" id="L393">        });</span>
+
+        // Vermittler bestätigt eine Anfrage, das Tier wird reserviert
+<span class="nc" id="L396">        app.post(&quot;/api/termine/{id}/bestaetigen&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L398">            rollePruefen(ctx, Rolle.VERMITTLER);</span>
+
+<span class="nc" id="L400">            Terminanfrage anfrage = terminanfrageFinden(ctx);</span>
+
+<span class="nc" id="L402">            terminVerwaltung.anfrageBestaetigen(anfrage.getId());</span>
+
+<span class="nc" id="L404">            ctx.json(terminAntwort(anfrage));</span>
+<span class="nc" id="L405">        });</span>
+
+        // Vermittler lehnt eine Anfrage ab
+<span class="nc" id="L408">        app.post(&quot;/api/termine/{id}/ablehnen&quot;, ctx -&gt; {</span>
+
+<span class="nc" id="L410">            rollePruefen(ctx, Rolle.VERMITTLER);</span>
+
+<span class="nc" id="L412">            Terminanfrage anfrage = terminanfrageFinden(ctx);</span>
+
+<span class="nc" id="L414">            anfrage.ablehnen();</span>
+<span class="nc" id="L415">            terminanfrageRepository.speichern(anfrage);</span>
+
+<span class="nc" id="L417">            ctx.json(terminAntwort(anfrage));</span>
+<span class="nc" id="L418">        });</span>
+<span class="nc" id="L419">    }</span>
+
+    // ==========================================
+    // HILFSMETHODEN
+    // ==========================================
+
+    // Sitzungstoken aus dem HTTP-Header auslesen
+    private static String tokenErmitteln(Context ctx) {
+
+<span class="nc" id="L428">        String authorization = ctx.header(&quot;Authorization&quot;);</span>
+
+<span class="nc bnc" id="L430" title="All 2 branches missed.">        if (authorization == null</span>
+<span class="nc bnc" id="L431" title="All 2 branches missed.">                || !authorization.startsWith(&quot;Bearer &quot;)) {</span>
+<span class="nc" id="L432">            return null;</span>
+        }
+
+<span class="nc" id="L435">        return authorization.substring(7).trim();</span>
+    }
+
+    // Prüfen, ob ein Nutzer angemeldet ist
+    private static Nutzer angemeldetenNutzerPruefen(Context ctx) {
+
+<span class="nc" id="L441">        Nutzer nutzer =</span>
+<span class="nc" id="L442">            nutzerVerwaltung.angemeldetenNutzerErmitteln(</span>
+<span class="nc" id="L443">                tokenErmitteln(ctx)</span>
+            );
+
+<span class="nc bnc" id="L446" title="All 2 branches missed.">        if (nutzer == null) {</span>
+<span class="nc" id="L447">            throw new SecurityException(</span>
+                &quot;Anmeldung erforderlich.&quot;
+            );
+        }
+
+<span class="nc" id="L452">        return nutzer;</span>
+    }
+
+    // Nur freigegebene Nutzerdaten an das Frontend senden
+    private static NutzerAntwort nutzerAntwort(Nutzer nutzer) {
+
+<span class="nc" id="L458">        return new NutzerAntwort(</span>
+<span class="nc" id="L459">            nutzer.getId(),</span>
+<span class="nc" id="L460">            nutzer.getName(),</span>
+<span class="nc" id="L461">            nutzer.getEmail(),</span>
+<span class="nc" id="L462">            nutzer.getRolle(),</span>
+<span class="nc" id="L463">            nutzer.getInteressentenprofil(),</span>
+<span class="nc" id="L464">            nutzer.getVermittlerprofil()</span>
+        );
+    }
+
+    // Sucht das Tier zur ID und führt die Aktion aus
+    private static void aktion(
+        Context ctx,
+        Consumer&lt;Tier&gt; aktion
+    ) {
+
+<span class="nc" id="L474">        long id = Long.parseLong(ctx.pathParam(&quot;id&quot;));</span>
+
+<span class="nc" id="L476">        Tier tier = repository.finden(id);</span>
+
+<span class="nc bnc" id="L478" title="All 2 branches missed.">        if (tier == null) {</span>
+<span class="nc" id="L479">            throw new NotFoundResponse(&quot;Tier nicht gefunden.&quot;);</span>
+        }
+
+<span class="nc" id="L482">        aktion.accept(tier);</span>
+
+<span class="nc" id="L484">        ctx.json(tier);</span>
+<span class="nc" id="L485">    }</span>
+
+    // Prüft, ob ein angemeldeter Nutzer die passende Rolle hat
+    private static Nutzer rollePruefen(Context ctx, Rolle rolle) {
+
+<span class="nc" id="L490">        Nutzer nutzer = angemeldetenNutzerPruefen(ctx);</span>
+
+<span class="nc bnc" id="L492" title="All 2 branches missed.">        if (nutzer.getRolle() != rolle) {</span>
+<span class="nc" id="L493">            throw new ForbiddenResponse(</span>
+                    &quot;Diese Aktion ist für deine Rolle nicht erlaubt.&quot;
+            );
+        }
+
+<span class="nc" id="L498">        return nutzer;</span>
+    }
+
+    // Sucht die Terminanfrage zur ID aus dem Pfad
+    private static Terminanfrage terminanfrageFinden(Context ctx) {
+
+<span class="nc" id="L504">        long id = Long.parseLong(ctx.pathParam(&quot;id&quot;));</span>
+
+<span class="nc" id="L506">        Terminanfrage anfrage = terminanfrageRepository.finden(id);</span>
+
+<span class="nc bnc" id="L508" title="All 2 branches missed.">        if (anfrage == null) {</span>
+<span class="nc" id="L509">            throw new NotFoundResponse(&quot;Terminanfrage nicht gefunden.&quot;);</span>
+        }
+
+<span class="nc" id="L512">        return anfrage;</span>
+    }
+
+    // Wandelt den Text aus dem Formular (z. B. &quot;2026-12-10T14:00&quot;) in ein Datum um
+    private static LocalDateTime wunschterminLesen(String text) {
+
+<span class="nc bnc" id="L518" title="All 4 branches missed.">        if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L519">            return null; // Die Terminanfrage meldet dann den Fehler</span>
+        }
+
+        try {
+<span class="nc" id="L523">            return LocalDateTime.parse(text);</span>
+<span class="nc" id="L524">        } catch (DateTimeParseException e) {</span>
+<span class="nc" id="L525">            throw new IllegalArgumentException(</span>
+                    &quot;Der Wunschtermin hat kein gültiges Format.&quot;
+            );
+        }
+    }
+
+    // Nur die nötigen Daten der Anfrage an das Frontend senden
+    private static TerminAntwort terminAntwort(Terminanfrage anfrage) {
+
+<span class="nc" id="L534">        Tier tier = repository.finden(anfrage.getTierId());</span>
+<span class="nc" id="L535">        Nutzer interessent = nutzerRepository.finden(anfrage.getNutzerId());</span>
+<span class="nc" id="L536">        return new TerminAntwort(</span>
+<span class="nc" id="L537">                anfrage.getId(),</span>
+<span class="nc" id="L538">                anfrage.getTierId(),</span>
+<span class="nc bnc" id="L539" title="All 2 branches missed.">                tier == null ? null : tier.getName(),</span>
+<span class="nc" id="L540">                anfrage.getNutzerId(),</span>
+<span class="nc bnc" id="L541" title="All 2 branches missed.">                interessent == null ? null : interessent.getName(),</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">                interessent == null ? null : interessent.getInteressentenprofil(),</span>
+<span class="nc" id="L543">                anfrage.getWunschtermin().toString(),</span>
+<span class="nc" id="L544">                anfrage.getStatus()</span>
+        );
+    }
+
+    // Beispieldaten für die Tierverwaltung
+    private static void beispieldatenAnlegen() {
+
+        // Demo-Vermittler zuerst anlegen: bekommt die ID 1,
+        // der die Beispieltiere unten gehören
+<span class="nc" id="L553">        Nutzer vermittler = nutzerVerwaltung.registrieren(</span>
+                &quot;Tierheim Sonnenschein&quot;,
+                &quot;vermittler@petmatch.test&quot;,
+                &quot;demo1234&quot;,
+                Rolle.VERMITTLER
+        );
+<span class="nc" id="L559">        vermittler.vermittlerprofilErstellen(true, &quot;Tierheim Sonnenschein&quot;);</span>
+
+        // Demo-Interessent mit ausgefülltem Profil
+<span class="nc" id="L562">        Nutzer interessent = nutzerVerwaltung.registrieren(</span>
+                &quot;Anna Beispiel&quot;,
+                &quot;interessent@petmatch.test&quot;,
+                &quot;demo1234&quot;,
+                Rolle.INTERESSENT
+        );
+<span class="nc" id="L568">        interessent.interessentenprofilErstellen(</span>
+                &quot;Ich habe Erfahrung mit Hunden und Katzen.&quot;,
+                &quot;Hamburg&quot;,
+                &quot;Haus mit Garten&quot;
+        );
+
+<span class="nc" id="L574">        repository.speichern(</span>
+            new Tier(
+<span class="nc" id="L576">                repository.naechsteId(),</span>
+<span class="nc" id="L577">                1L,</span>
+                &quot;Bello&quot;,
+                &quot;Hund&quot;,
+                &quot;Labrador&quot;,
+                3,
+                &quot;Freundlich&quot;,
+                null
+            )
+        );
+
+<span class="nc" id="L587">        repository.speichern(</span>
+            new Tier(
+<span class="nc" id="L589">                repository.naechsteId(),</span>
+<span class="nc" id="L590">                1L,</span>
+                &quot;Mimi&quot;,
+                &quot;Katze&quot;,
+                &quot;Europäisch Kurzhaar&quot;,
+                2,
+                &quot;Ruhig&quot;,
+                null
+            )
+        );
+<span class="nc" id="L599">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

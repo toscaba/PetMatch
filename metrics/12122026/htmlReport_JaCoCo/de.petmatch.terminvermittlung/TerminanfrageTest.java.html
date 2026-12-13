@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TerminanfrageTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.terminvermittlung</a> &gt; <span class="el_source">TerminanfrageTest.java</span></div><h1>TerminanfrageTest.java</h1><pre class="source lang-java linenums">package de.petmatch.terminvermittlung;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L9">class TerminanfrageTest {</span>
+
+    // Ein Termin in der Zukunft, den wir in den Tests verwenden
+<span class="fc" id="L12">    private static final LocalDateTime MORGEN = LocalDateTime.now().plusDays(1);</span>
+
+
+    // TEST 1: Eine gültige Terminanfrage wird erstellt.
+    @Test
+    void testTerminanfrageErstellen() {
+<span class="fc" id="L18">        Terminanfrage anfrage = new Terminanfrage(1L, 5L, 20L, MORGEN);</span>
+
+<span class="fc" id="L20">        assertEquals(1L, anfrage.getId());</span>
+<span class="fc" id="L21">        assertEquals(5L, anfrage.getTierId());</span>
+<span class="fc" id="L22">        assertEquals(20L, anfrage.getNutzerId());</span>
+<span class="fc" id="L23">        assertEquals(MORGEN, anfrage.getWunschtermin());</span>
+<span class="fc" id="L24">    }</span>
+
+
+    // TEST 2: Eine neue Anfrage hat automatisch den Status ANGEFRAGT.
+    @Test
+    void testAnfangsstatus() {
+<span class="fc" id="L30">        Terminanfrage anfrage = neueAnfrage();</span>
+
+<span class="fc" id="L32">        assertEquals(TerminStatus.ANGEFRAGT, anfrage.getStatus());</span>
+<span class="fc" id="L33">    }</span>
+
+
+    // TEST 3: Ohne Wunschtermin ist keine Anfrage möglich.
+    @Test
+    void testWunschterminNull() {
+<span class="fc" id="L39">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="nc" id="L40">                new Terminanfrage(1L, 5L, 20L, null)</span>
+        );
+<span class="fc" id="L42">    }</span>
+
+
+    // TEST 4: Ein Wunschtermin in der Vergangenheit ist nicht erlaubt.
+    @Test
+    void testWunschterminInVergangenheit() {
+<span class="fc" id="L48">        LocalDateTime gestern = LocalDateTime.now().minusDays(1);</span>
+
+<span class="fc" id="L50">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="nc" id="L51">                new Terminanfrage(1L, 5L, 20L, gestern)</span>
+        );
+<span class="fc" id="L53">    }</span>
+    // TEST 5: Eine angefragte Anfrage kann bestätigt werden.
+    @Test
+    void testBestaetigen() {
+<span class="fc" id="L57">        Terminanfrage anfrage = neueAnfrage();</span>
+
+<span class="fc" id="L59">        anfrage.bestaetigen();</span>
+
+<span class="fc" id="L61">        assertEquals(TerminStatus.BESTAETIGT, anfrage.getStatus());</span>
+<span class="fc" id="L62">    }</span>
+
+
+    // TEST 6: Eine angefragte Anfrage kann abgelehnt werden.
+    @Test
+    void testAblehnen() {
+<span class="fc" id="L68">        Terminanfrage anfrage = neueAnfrage();</span>
+
+<span class="fc" id="L70">        anfrage.ablehnen();</span>
+
+<span class="fc" id="L72">        assertEquals(TerminStatus.ABGELEHNT, anfrage.getStatus());</span>
+<span class="fc" id="L73">    }</span>
+
+
+    // TEST 7: Eine angefragte Anfrage kann zurückgezogen werden.
+    @Test
+    void testZurueckziehen() {
+<span class="fc" id="L79">        Terminanfrage anfrage = neueAnfrage();</span>
+
+<span class="fc" id="L81">        anfrage.zurueckziehen();</span>
+
+<span class="fc" id="L83">        assertEquals(TerminStatus.ZURUECKGEZOGEN, anfrage.getStatus());</span>
+<span class="fc" id="L84">    }</span>
+
+
+    // TEST 8: Eine bestätigte Anfrage kann nicht mehr zurückgezogen werden.
+    @Test
+    void testZurueckziehenNachBestaetigung() {
+<span class="fc" id="L90">        Terminanfrage anfrage = neueAnfrage();</span>
+<span class="fc" id="L91">        anfrage.bestaetigen();</span>
+
+<span class="fc" id="L93">        assertThrows(IllegalStateException.class, anfrage::zurueckziehen);</span>
+
+        // Der Status bleibt unverändert.
+<span class="fc" id="L96">        assertEquals(TerminStatus.BESTAETIGT, anfrage.getStatus());</span>
+<span class="fc" id="L97">    }</span>
+
+
+    // TEST 9: Eine abgelehnte Anfrage kann nicht mehr bestätigt werden.
+    @Test
+    void testBestaetigenNachAblehnung() {
+<span class="fc" id="L103">        Terminanfrage anfrage = neueAnfrage();</span>
+<span class="fc" id="L104">        anfrage.ablehnen();</span>
+
+<span class="fc" id="L106">        assertThrows(IllegalStateException.class, anfrage::bestaetigen);</span>
+
+<span class="fc" id="L108">        assertEquals(TerminStatus.ABGELEHNT, anfrage.getStatus());</span>
+<span class="fc" id="L109">    }</span>
+
+
+    // TEST 10: Eine Anfrage kann nicht zweimal bestätigt werden.
+    @Test
+    void testDoppelteBestaetigung() {
+<span class="fc" id="L115">        Terminanfrage anfrage = neueAnfrage();</span>
+<span class="fc" id="L116">        anfrage.bestaetigen();</span>
+
+<span class="fc" id="L118">        assertThrows(IllegalStateException.class, anfrage::bestaetigen);</span>
+<span class="fc" id="L119">    }</span>
+
+    // Hilfsmethode: Erstellt eine gültige Standard-Anfrage.
+    private Terminanfrage neueAnfrage() {
+<span class="fc" id="L123">        return new Terminanfrage(1L, 5L, 20L, MORGEN);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

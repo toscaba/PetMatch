@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TerminVerwaltungTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.terminvermittlung</a> &gt; <span class="el_source">TerminVerwaltungTest.java</span></div><h1>TerminVerwaltungTest.java</h1><pre class="source lang-java linenums">package de.petmatch.terminvermittlung;
+
+import de.petmatch.tierverwaltung.Tier;
+import de.petmatch.tierverwaltung.TierRepository;
+import de.petmatch.tierverwaltung.TierStatus;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+<span class="fc" id="L14">class TerminVerwaltungTest {</span>
+
+<span class="fc" id="L16">    private static final LocalDateTime MORGEN = LocalDateTime.now().plusDays(1);</span>
+<span class="fc" id="L17">    private static final Long ANNA = 20L;</span>
+<span class="fc" id="L18">    private static final Long BEN = 21L;</span>
+
+    private TerminanfrageRepository anfrageRepository;
+    private TierRepository tierRepository;
+    private TerminVerwaltung verwaltung;
+    private Tier bello;
+
+
+    // Wird vor jedem Test ausgeführt: frische Repositories und ein verfügbares Tier.
+    @BeforeEach
+    void vorbereiten() {
+<span class="fc" id="L29">        anfrageRepository = new TerminanfrageRepository();</span>
+<span class="fc" id="L30">        tierRepository = new TierRepository();</span>
+<span class="fc" id="L31">        verwaltung = new TerminVerwaltung(anfrageRepository, tierRepository);</span>
+
+<span class="fc" id="L33">        bello = new Tier(5L, 1L, &quot;Bello&quot;, &quot;Hund&quot;, &quot;Labrador&quot;, 3, &quot;verspielt&quot;, null);</span>
+<span class="fc" id="L34">        tierRepository.speichern(bello);</span>
+<span class="fc" id="L35">    }</span>
+
+
+    // TEST 1: Eine Anfrage für ein verfügbares Tier kann gestellt werden.
+    @Test
+    void anfrageKannGestelltWerden() {
+<span class="fc" id="L41">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L43">        assertEquals(TerminStatus.ANGEFRAGT, anfrage.getStatus());</span>
+<span class="fc" id="L44">        assertEquals(anfrage, anfrageRepository.finden(anfrage.getId()));</span>
+<span class="fc" id="L45">    }</span>
+
+
+    // TEST 2: Für ein unbekanntes Tier ist keine Anfrage möglich.
+    @Test
+    void anfrageFuerUnbekanntesTierWirdAbgelehnt() {
+<span class="fc" id="L51">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="nc" id="L52">                verwaltung.anfrageStellen(99L, ANNA, MORGEN)</span>
+        );
+<span class="fc" id="L54">    }</span>
+
+
+    // TEST 3: Für ein reserviertes Tier ist keine Anfrage möglich.
+    @Test
+    void anfrageFuerReserviertesTierWirdAbgelehnt() {
+<span class="fc" id="L60">        bello.reservieren();</span>
+
+<span class="fc" id="L62">        assertThrows(IllegalStateException.class, () -&gt;</span>
+<span class="nc" id="L63">                verwaltung.anfrageStellen(5L, ANNA, MORGEN)</span>
+        );
+<span class="fc" id="L65">    }</span>
+
+
+    // TEST 4: Pro Tier darf ein Nutzer nur eine offene Anfrage haben.
+    @Test
+    void zweiteOffeneAnfrageFuerDasselbeTierWirdAbgelehnt() {
+<span class="fc" id="L71">        verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L73">        assertThrows(IllegalStateException.class, () -&gt;</span>
+<span class="nc" id="L74">                verwaltung.anfrageStellen(5L, ANNA, MORGEN.plusDays(1))</span>
+        );
+<span class="fc" id="L76">        assertEquals(1, anfrageRepository.alle().size());</span>
+<span class="fc" id="L77">    }</span>
+
+
+    // TEST 5: Für ein anderes Tier darf derselbe Nutzer gleichzeitig anfragen.
+    @Test
+    void anfrageFuerAnderesTierIstMoeglich() {
+<span class="fc" id="L83">        Tier mimi = new Tier(6L, 1L, &quot;Mimi&quot;, &quot;Katze&quot;, null, 2, &quot;ruhig&quot;, null);</span>
+<span class="fc" id="L84">        tierRepository.speichern(mimi);</span>
+<span class="fc" id="L85">        verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L87">        assertDoesNotThrow(() -&gt; verwaltung.anfrageStellen(6L, ANNA, MORGEN));</span>
+<span class="fc" id="L88">        assertEquals(2, anfrageRepository.findenNachNutzer(ANNA).size());</span>
+<span class="fc" id="L89">    }</span>
+
+
+    // TEST 6: Nach einer Ablehnung darf der Nutzer erneut anfragen.
+    @Test
+    void nachAblehnungIstNeueAnfrageMoeglich() {
+<span class="fc" id="L95">        Terminanfrage erste = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+<span class="fc" id="L96">        erste.ablehnen();</span>
+
+<span class="fc" id="L98">        assertDoesNotThrow(() -&gt;</span>
+<span class="fc" id="L99">                verwaltung.anfrageStellen(5L, ANNA, MORGEN.plusDays(1))</span>
+        );
+<span class="fc" id="L101">    }</span>
+
+
+    // TEST 7: Die Bestätigung einer Anfrage reserviert das Tier.
+    @Test
+    void bestaetigungReserviertDasTier() {
+<span class="fc" id="L107">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L109">        verwaltung.anfrageBestaetigen(anfrage.getId());</span>
+
+<span class="fc" id="L111">        assertEquals(TerminStatus.BESTAETIGT, anfrage.getStatus());</span>
+<span class="fc" id="L112">        assertEquals(TierStatus.RESERVIERT, bello.getStatus());</span>
+<span class="fc" id="L113">    }</span>
+
+
+    // TEST 8: Eine unbekannte Anfrage kann nicht bestätigt werden.
+    @Test
+    void unbekannteAnfrageKannNichtBestaetigtWerden() {
+<span class="fc" id="L119">        assertThrows(IllegalArgumentException.class, () -&gt;</span>
+<span class="nc" id="L120">                verwaltung.anfrageBestaetigen(99L)</span>
+        );
+<span class="fc" id="L122">    }</span>
+
+
+    // TEST 9: Eine abgelehnte Anfrage reserviert das Tier nicht.
+    @Test
+    void abgelehnteAnfrageReserviertDasTierNicht() {
+<span class="fc" id="L128">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+<span class="fc" id="L129">        anfrage.ablehnen();</span>
+
+<span class="fc" id="L131">        assertThrows(IllegalStateException.class, () -&gt;</span>
+<span class="nc" id="L132">                verwaltung.anfrageBestaetigen(anfrage.getId())</span>
+        );
+<span class="fc" id="L134">        assertEquals(TierStatus.ZU_VERMITTELN, bello.getStatus());</span>
+<span class="fc" id="L135">    }</span>
+
+
+    // TEST 10: Ist das Tier schon reserviert, kann keine zweite Anfrage bestätigt werden.
+    @Test
+    void zweiteAnfrageFuerReserviertesTierKannNichtBestaetigtWerden() {
+<span class="fc" id="L141">        Terminanfrage vonAnna = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+<span class="fc" id="L142">        Terminanfrage vonBen = verwaltung.anfrageStellen(5L, BEN, MORGEN);</span>
+<span class="fc" id="L143">        verwaltung.anfrageBestaetigen(vonAnna.getId());</span>
+
+<span class="fc" id="L145">        assertThrows(IllegalStateException.class, () -&gt;</span>
+<span class="nc" id="L146">                verwaltung.anfrageBestaetigen(vonBen.getId())</span>
+        );
+<span class="fc" id="L148">        assertEquals(TerminStatus.ANGEFRAGT, vonBen.getStatus());</span>
+<span class="fc" id="L149">    }</span>
+    // TEST 11: Ein Nutzer sieht nur seine eigenen Anfragen.
+    @Test
+    void meineAnfragenLiefertNurEigeneAnfragen() {
+<span class="fc" id="L153">        Terminanfrage vonAnna = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+<span class="fc" id="L154">        verwaltung.anfrageStellen(5L, BEN, MORGEN);</span>
+
+<span class="fc" id="L156">        assertEquals(List.of(vonAnna), verwaltung.meineAnfragen(ANNA));</span>
+<span class="fc" id="L157">    }</span>
+
+
+    // TEST 12: Eine eigene offene Anfrage kann zurückgezogen werden.
+    @Test
+    void eigeneAnfrageKannZurueckgezogenWerden() {
+<span class="fc" id="L163">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L165">        verwaltung.anfrageZurueckziehen(anfrage.getId(), ANNA);</span>
+
+<span class="fc" id="L167">        assertEquals(TerminStatus.ZURUECKGEZOGEN, anfrage.getStatus());</span>
+<span class="fc" id="L168">    }</span>
+
+
+    // TEST 13: Eine fremde Anfrage kann nicht zurückgezogen werden.
+    @Test
+    void fremdeAnfrageKannNichtZurueckgezogenWerden() {
+<span class="fc" id="L174">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+
+<span class="fc" id="L176">        assertThrows(SecurityException.class, () -&gt;</span>
+<span class="nc" id="L177">                verwaltung.anfrageZurueckziehen(anfrage.getId(), BEN)</span>
+        );
+<span class="fc" id="L179">        assertEquals(TerminStatus.ANGEFRAGT, anfrage.getStatus());</span>
+<span class="fc" id="L180">    }</span>
+
+
+    // TEST 14: Eine bestätigte Anfrage kann nicht mehr zurückgezogen werden.
+    @Test
+    void bestaetigteAnfrageKannNichtZurueckgezogenWerden() {
+<span class="fc" id="L186">        Terminanfrage anfrage = verwaltung.anfrageStellen(5L, ANNA, MORGEN);</span>
+<span class="fc" id="L187">        verwaltung.anfrageBestaetigen(anfrage.getId());</span>
+
+<span class="fc" id="L189">        assertThrows(IllegalStateException.class, () -&gt;</span>
+<span class="nc" id="L190">                verwaltung.anfrageZurueckziehen(anfrage.getId(), ANNA)</span>
+        );
+<span class="fc" id="L192">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

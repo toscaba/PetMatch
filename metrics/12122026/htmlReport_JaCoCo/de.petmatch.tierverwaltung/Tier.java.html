@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="de"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tier.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">java in petmatch Coverage Results</a> &gt; <a href="index.source.html" class="el_package">de.petmatch.tierverwaltung</a> &gt; <span class="el_source">Tier.java</span></div><h1>Tier.java</h1><pre class="source lang-java linenums">
+package de.petmatch.tierverwaltung;
+
+public class Tier {
+
+    // Attribute entsprechend dem Domänenmodell
+    private final Long id;
+    private final Long nutzerId;
+    private String name;
+    private String tierart;
+    private String rasse;
+    private int alter;
+    private String charakter;
+    private String foto;
+
+    private TierStatus status;
+
+    // Konstruktor: Erstellt ein neues Tierprofil
+    public Tier(Long id, Long nutzerId, String name,
+                String tierart, String rasse, int alter,
+<span class="fc" id="L21">                String charakter, String foto) {</span>
+
+<span class="fc" id="L23">        pruefeEingaben(name, tierart, alter);</span>
+
+        // Attribute zuweisen
+<span class="fc" id="L26">        this.id = id;</span>
+<span class="fc" id="L27">        this.nutzerId = nutzerId;</span>
+<span class="fc" id="L28">        this.name = name;</span>
+<span class="fc" id="L29">        this.tierart = tierart;</span>
+<span class="fc" id="L30">        this.rasse = rasse;</span>
+<span class="fc" id="L31">        this.alter = alter;</span>
+<span class="fc" id="L32">        this.charakter = charakter;</span>
+<span class="fc" id="L33">        this.foto = foto;</span>
+
+        // Jedes neue Tier ist zunächst verfügbar
+<span class="fc" id="L36">        this.status = TierStatus.ZU_VERMITTELN;</span>
+<span class="fc" id="L37">    }</span>
+
+    // Validierung der Eingaben, genutzt von Konstruktor und aendern()
+    private static void pruefeEingaben(String name, String tierart, int alter) {
+
+<span class="fc bfc" id="L42" title="All 4 branches covered.">        if (name == null || name.isBlank()) {</span>
+<span class="fc" id="L43">            throw new IllegalArgumentException(</span>
+                &quot;Der Tiername darf nicht leer sein.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L48" title="All 4 branches covered.">        if (tierart == null || tierart.isBlank()) {</span>
+<span class="fc" id="L49">            throw new IllegalArgumentException(</span>
+                &quot;Die Tierart darf nicht leer sein.&quot;
+            );
+        }
+
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (alter &lt; 0) {</span>
+<span class="fc" id="L55">            throw new IllegalArgumentException(</span>
+                &quot;Das Alter darf nicht negativ sein.&quot;
+            );
+        }
+<span class="fc" id="L59">    }</span>
+
+    // Getter für die JUnit-Tests
+    public Long getId() {
+<span class="fc" id="L63">        return id;</span>
+    }
+
+    public Long getNutzerId() {
+<span class="fc" id="L67">        return nutzerId;</span>
+    }
+
+    public String getName() {
+<span class="fc" id="L71">        return name;</span>
+    }
+
+    public String getTierart() {
+<span class="fc" id="L75">        return tierart;</span>
+    }
+
+    public String getRasse() {
+<span class="fc" id="L79">        return rasse;</span>
+    }
+
+    public int getAlter() {
+<span class="fc" id="L83">        return alter;</span>
+    }
+
+    public String getCharakter() {
+<span class="fc" id="L87">        return charakter;</span>
+    }
+
+    public String getFoto() {
+<span class="fc" id="L91">        return foto;</span>
+    }
+
+    public TierStatus getStatus() {
+<span class="fc" id="L95">        return status;</span>
+    }
+
+
+    // Reserviert ein Tier, wenn es noch verfügbar ist.
+    public void reservieren() {
+
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (status != TierStatus.ZU_VERMITTELN) {</span>
+<span class="fc" id="L103">            throw new IllegalStateException(</span>
+                &quot;Das Tier ist nicht verfügbar.&quot;
+            );
+        }
+
+<span class="fc" id="L108">        status = TierStatus.RESERVIERT;</span>
+<span class="fc" id="L109">    }</span>
+
+
+    // Gibt ein reserviertes Tier wieder zur Vermittlung frei,
+    // wenn es nicht adoptiert wurde.
+    public void freigeben() {
+
+<span class="fc bfc" id="L116" title="All 2 branches covered.">        if (status != TierStatus.RESERVIERT) {</span>
+<span class="fc" id="L117">            throw new IllegalStateException(</span>
+                &quot;Nur reservierte Tiere können wieder freigegeben werden.&quot;
+            );
+        }
+
+<span class="fc" id="L122">        status = TierStatus.ZU_VERMITTELN;</span>
+<span class="fc" id="L123">    }</span>
+
+
+    // Ein reserviertes Tier wird adoptiert und ist damit vermittelt.
+    public void adoptieren() {
+
+<span class="fc bfc" id="L129" title="All 2 branches covered.">        if (status != TierStatus.RESERVIERT) {</span>
+<span class="fc" id="L130">            throw new IllegalStateException(</span>
+                &quot;Nur reservierte Tiere können adoptiert werden.&quot;
+            );
+        }
+
+<span class="fc" id="L135">        status = TierStatus.VERMITTELT;</span>
+<span class="fc" id="L136">    }</span>
+
+
+    // Löscht das Inserat. Ein gelöschtes Tier kann nicht erneut gelöscht werden.
+    public void loeschen() {
+
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (status == TierStatus.GELOESCHT) {</span>
+<span class="fc" id="L143">            throw new IllegalStateException(</span>
+                &quot;Das Tier ist bereits gelöscht.&quot;
+            );
+        }
+
+<span class="fc" id="L148">        status = TierStatus.GELOESCHT;</span>
+<span class="fc" id="L149">    }</span>
+
+
+    // Ändert das Tierprofil. Es gelten dieselben Regeln wie beim Erstellen.
+    public void aendern(String name, String tierart, String rasse,
+                        int alter, String charakter, String foto) {
+
+<span class="fc" id="L156">        pruefeEingaben(name, tierart, alter);</span>
+
+<span class="fc" id="L158">        this.name = name;</span>
+<span class="fc" id="L159">        this.tierart = tierart;</span>
+<span class="fc" id="L160">        this.rasse = rasse;</span>
+<span class="fc" id="L161">        this.alter = alter;</span>
+<span class="fc" id="L162">        this.charakter = charakter;</span>
+<span class="fc" id="L163">        this.foto = foto;</span>
+<span class="fc" id="L164">    }</span>
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
