@@ -1,55 +1,244 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PetMatch – Profil</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <nav id="navigation"></nav>
-<h1>Mein Profil</h1>
 
-<p id="meldung"></p>
+<main class="profil-seite">
 
-<h2>Meine Daten</h2>
-<form id="datenFormular">
-    <input name="name" placeholder="Name" required>
-    <input name="email" type="email" placeholder="E-Mail" required>
-    <button type="submit">Speichern</button>
-</form>
+    <header class="profil-einleitung">
+        <h1>Mein Profil</h1>
+        <p>
+            Verwalte deine persönlichen Daten und dein PetMatch-Profil.
+        </p>
+    </header>
 
-<!-- Nur für Interessenten -->
-<section id="interessentBereich" hidden>
-    <h2>Über mich</h2>
-    <form id="interessentFormular">
-        <textarea name="ueberMich" placeholder="Erzähl etwas über dich und deine Erfahrung mit Tieren"></textarea>
-        <input name="wohnort" placeholder="Wohnort" required>
-        <input name="wohnsituation" placeholder="Wohnsituation (z. B. Wohnung mit Balkon)" required>
-        <button type="submit">Profil speichern</button>
-    </form>
+    <p id="meldung"
+       class="formular-meldung"
+       aria-live="polite"
+       aria-atomic="true"></p>
 
-    <h2>Meine Terminanfragen</h2>
-    <table>
-        <thead>
-        <tr><th>Tier</th><th>Wunschtermin</th><th>Status</th><th></th></tr>
-        </thead>
-        <tbody id="anfragenListe"></tbody>
-    </table>
-</section>
+    <!-- Persönliche Daten -->
 
-<!-- Nur für Vermittler -->
-<section id="vermittlerBereich" hidden>
-    <h2>Vermittlerprofil</h2>
-    <form id="vermittlerFormular">
-        <label class="checkbox">
-            <input name="istTierheim" type="checkbox"> Ich vermittle für ein Tierheim
-        </label>
-        <input name="tierheimName" placeholder="Name des Tierheims">
-        <button type="submit">Profil speichern</button>
-    </form>
-</section>
+    <section id="datenBereich"
+             class="profil-bereich"
+             aria-labelledby="datenTitel"
+             hidden>
+
+        <h2 id="datenTitel">Meine Daten</h2>
+
+        <p class="profil-beschreibung">
+            Hier kannst du deinen Namen und deine E-Mail-Adresse ändern.
+        </p>
+
+        <form id="datenFormular" class="profil-formular">
+
+            <div class="formular-feld">
+                <label for="profilName">Name</label>
+
+                <input id="profilName"
+                       name="name"
+                       type="text"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="formular-feld">
+                <label for="profilEmail">E-Mail-Adresse</label>
+
+                <input id="profilEmail"
+                       name="email"
+                       type="email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <p id="datenMeldung"
+               class="formular-meldung"
+               aria-live="polite"
+               aria-atomic="true"></p>
+
+            <button type="submit" id="datenButton">
+                Änderungen speichern
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Nur für Interessenten -->
+
+    <section id="interessentBereich" hidden>
+
+        <section class="profil-bereich"
+                 aria-labelledby="interessentTitel">
+
+            <h2 id="interessentTitel">Über mich</h2>
+
+            <p class="profil-beschreibung">
+                Erzähle etwas über dich und deine Lebenssituation.
+            </p>
+
+            <form id="interessentFormular"
+                  class="profil-formular">
+
+                <div class="formular-feld">
+                    <label for="ueberMich">
+                        Über mich (optional)
+                    </label>
+
+                    <textarea id="ueberMich"
+                              name="ueberMich"
+                              rows="5"
+                              placeholder="Erzähle etwas über dich und deine Erfahrung mit Tieren"></textarea>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="wohnort">Wohnort</label>
+
+                    <input id="wohnort"
+                           name="wohnort"
+                           type="text"
+                           autocomplete="address-level2"
+                           placeholder="z. B. Regensburg"
+                           required>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="wohnsituation">
+                        Wohnsituation
+                    </label>
+
+                    <input id="wohnsituation"
+                           name="wohnsituation"
+                           type="text"
+                           placeholder="z. B. Wohnung mit Balkon"
+                           required>
+                </div>
+
+                <p id="interessentMeldung"
+                   class="formular-meldung"
+                   aria-live="polite"
+                   aria-atomic="true"></p>
+
+                <button type="submit" id="interessentButton">
+                    Profil speichern
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Bestehende Terminvermittlung -->
+
+        <section class="profil-bereich"
+                 aria-labelledby="termineTitel">
+
+            <h2 id="termineTitel">Meine Terminanfragen</h2>
+
+            <p class="profil-beschreibung">
+                Hier findest du deine bisherigen Terminanfragen
+                und deren aktuellen Status.
+            </p>
+
+            <p id="terminMeldung"
+               class="formular-meldung"
+               aria-live="polite"
+               aria-atomic="true"></p>
+
+            <div class="tabellen-container">
+
+                <table aria-labelledby="termineTitel">
+
+                    <thead>
+                    <tr>
+                        <th scope="col">Tier</th>
+                        <th scope="col">Wunschtermin</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Aktion</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="anfragenListe"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- Nur für Vermittler -->
+
+    <section id="vermittlerBereich"
+             class="profil-bereich"
+             aria-labelledby="vermittlerTitel"
+             hidden>
+
+        <h2 id="vermittlerTitel">Vermittlerprofil</h2>
+
+        <p class="profil-beschreibung">
+            Gib an, ob du privat oder für ein Tierheim Tiere vermittelst.
+        </p>
+
+        <form id="vermittlerFormular"
+              class="profil-formular">
+
+            <label class="checkbox">
+
+                <input id="istTierheim"
+                       name="istTierheim"
+                       type="checkbox">
+
+                Ich vermittle für ein Tierheim
+
+            </label>
+
+            <div id="tierheimFeld" hidden>
+
+                <div class="formular-feld">
+
+                    <label for="tierheimName">
+                        Name des Tierheims
+                    </label>
+
+                    <input id="tierheimName"
+                           name="tierheimName"
+                           type="text"
+                           autocomplete="organization"
+                           placeholder="Name des Tierheims"
+                           disabled>
+
+                </div>
+
+            </div>
+
+            <p id="vermittlerMeldung"
+               class="formular-meldung"
+               aria-live="polite"
+               aria-atomic="true"></p>
+
+            <button type="submit" id="vermittlerButton">
+                Profil speichern
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
 
 <script src="auth.js"></script>
 <script src="profil.js"></script>
+
 </body>
 </html>

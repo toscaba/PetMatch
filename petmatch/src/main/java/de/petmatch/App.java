@@ -7,6 +7,7 @@ import de.petmatch.tierverwaltung.TierVerwaltung;
 import de.petmatch.nutzerverwaltung.Nutzer;
 import de.petmatch.nutzerverwaltung.NutzerRepository;
 import de.petmatch.nutzerverwaltung.NutzerVerwaltung;
+import de.petmatch.nutzerverwaltung.NutzerStatistik;
 import de.petmatch.nutzerverwaltung.Rolle;
 
 import de.petmatch.terminvermittlung.Terminanfrage;
@@ -106,6 +107,9 @@ public class App {
 
     private static final NutzerVerwaltung nutzerVerwaltung =
         new NutzerVerwaltung(nutzerRepository);
+
+    private static final NutzerStatistik nutzerStatistik =
+        new NutzerStatistik(nutzerVerwaltung);
 
     // Terminvermittlung: nutzt dasselbe TierRepository wie die Tierverwaltung
     private static final TerminanfrageRepository terminanfrageRepository =

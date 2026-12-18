@@ -1,36 +1,167 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>PetMatch – Anmelden</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetMatch – Anmelden und Registrieren</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <nav id="navigation"></nav>
-<h1>Anmelden</h1>
 
-<p id="meldung"></p>
+<main class="auth-seite">
 
-<form id="anmeldeFormular">
-    <input name="email" type="email" placeholder="E-Mail" required>
-    <input name="passwort" type="password" placeholder="Passwort" required>
-    <button type="submit">Anmelden</button>
-</form>
+    <header class="auth-einleitung">
+        <h1>Willkommen bei PetMatch</h1>
+        <p>Finde dein passendes Tier oder unterstütze Tiere bei der Vermittlung.</p>
+    </header>
 
-<h2>Noch kein Konto? Registrieren</h2>
-<form id="registrierFormular">
-    <input name="name" placeholder="Name" required>
-    <input name="email" type="email" placeholder="E-Mail" required>
-    <input name="passwort" type="password" placeholder="Passwort (mind. 8 Zeichen)"
-           minlength="8" required>
-    <select name="rolle" required>
-        <option value="INTERESSENT">Ich suche ein Tier</option>
-        <option value="VERMITTLER">Ich vermittle Tiere</option>
-    </select>
-    <button type="submit">Registrieren</button>
-</form>
+    <div class="auth-layout">
+
+        <!-- Anmeldung -->
+        <section class="auth-bereich" aria-labelledby="anmeldeTitel">
+
+            <h2 id="anmeldeTitel">Anmelden</h2>
+            <p class="auth-beschreibung">
+                Melde dich mit deinem bestehenden Konto an.
+            </p>
+
+            <form id="anmeldeFormular" class="auth-formular">
+
+                <div class="formular-feld">
+                    <label for="anmeldeEmail">E-Mail-Adresse</label>
+                    <input
+                        id="anmeldeEmail"
+                        name="email"
+                        type="email"
+                        placeholder="name@beispiel.de"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="anmeldePasswort">Passwort</label>
+                    <input
+                        id="anmeldePasswort"
+                        name="passwort"
+                        type="password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <p id="anmeldeMeldung"
+                   class="formular-meldung"
+                   aria-live="polite"
+                   aria-atomic="true"></p>
+
+                <button id="anmeldeButton" type="submit">
+                    Anmelden
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Registrierung -->
+        <section class="auth-bereich" aria-labelledby="registrierTitel">
+
+            <h2 id="registrierTitel">Registrieren</h2>
+            <p class="auth-beschreibung">
+                Erstelle ein neues Konto bei PetMatch.
+            </p>
+
+            <form id="registrierFormular" class="auth-formular">
+
+                <div class="formular-feld">
+                    <label for="registrierName">Name</label>
+                    <input
+                        id="registrierName"
+                        name="name"
+                        type="text"
+                        placeholder="Vor- und Nachname"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="registrierEmail">E-Mail-Adresse</label>
+                    <input
+                        id="registrierEmail"
+                        name="email"
+                        type="email"
+                        placeholder="name@beispiel.de"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="registrierPasswort">Passwort</label>
+                    <input
+                        id="registrierPasswort"
+                        name="passwort"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        aria-describedby="passwortHinweis"
+                        required>
+
+                    <small id="passwortHinweis" class="formular-hinweis">
+                        Das Passwort muss mindestens 8 Zeichen enthalten.
+                    </small>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="passwortBestaetigung">
+                        Passwort bestätigen
+                    </label>
+                    <input
+                        id="passwortBestaetigung"
+                        name="passwortBestaetigung"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="formular-feld">
+                    <label for="registrierRolle">
+                        Wie möchtest du PetMatch nutzen?
+                    </label>
+
+                    <select id="registrierRolle" name="rolle" required>
+                        <option value="" disabled selected>
+                            Bitte auswählen
+                        </option>
+                        <option value="INTERESSENT">
+                            Ich suche ein Tier
+                        </option>
+                        <option value="VERMITTLER">
+                            Ich vermittle Tiere
+                        </option>
+                    </select>
+                </div>
+
+                <p id="registrierMeldung"
+                   class="formular-meldung"
+                   aria-live="polite"
+                   aria-atomic="true"></p>
+
+                <button id="registrierButton" type="submit">
+                    Registrieren
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
 
 <script src="auth.js"></script>
 <script src="anmelden.js"></script>
+
 </body>
 </html>
