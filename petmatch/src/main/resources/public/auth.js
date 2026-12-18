@@ -1,3 +1,4 @@
+
 // Gemeinsame Hilfsfunktionen für Anmeldung, Navigation und Anzeige.
 // Wird auf jeder Seite VOR dem seiteneigenen Skript eingebunden.
 
@@ -8,7 +9,10 @@ const NUTZER_SCHLUESSEL = "petmatchNutzer";
 
 function anmeldungSpeichern(token, nutzer) {
     localStorage.setItem(TOKEN_SCHLUESSEL, token);
-    localStorage.setItem(NUTZER_SCHLUESSEL, JSON.stringify(nutzer));
+    localStorage.setItem(
+        NUTZER_SCHLUESSEL,
+        JSON.stringify(nutzer)
+    );
 }
 
 function anmeldungLoeschen() {
@@ -23,52 +27,99 @@ function holeToken() {
 // Liefert den angemeldeten Nutzer oder null
 function holeNutzer() {
     const text = localStorage.getItem(NUTZER_SCHLUESSEL);
-    return text ? JSON.parse(text) : null;
+
+    if (!text || !holeToken()) {
+        return null;
+    }
+
+    try {
+        return JSON.parse(text);
+
+    } catch (fehler) {
+        anmeldungLoeschen();
+        return null;
+    }
 }
 
 // --- Anfragen an den Server ---
 
-// Wie fetch(), schickt aber das Token mit und setzt bei einem Body den JSON-Header
+// Ergänzt das Sitzungstoken und den JSON-Header
 async function apiFetch(url, optionen = {}) {
     const headers = { ...(optionen.headers || {}) };
 
     const token = holeToken();
+
     if (token) {
         headers["Authorization"] = `Bearer ${token}`;
     }
+
     if (optionen.body) {
         headers["Content-Type"] = "application/json";
     }
 
-    const antwort = await fetch(url, { ...optionen, headers });
+    const antwort = await fetch(url, {
+        ...optionen,
+        headers
+    });
 
-    // Token ungültig (z. B. Server neu gestartet): lokale Anmeldung verwerfen
-    if (antwort.status === 401) {
+    // Ungültige Sitzung verwerfen
+    if (antwort.status === 401 && holeToken() === token) {
         anmeldungLoeschen();
+        navigationAnzeigen();
     }
 
     return antwort;
 }
 
+// --- Abmeldung ---
+
 async function abmelden() {
-    await apiFetch("/api/nutzer/abmelden", { method: "POST" });
-    anmeldungLoeschen();
-    window.location.href = "index.html";
+    try {
+        const antwort = await apiFetch("/api/nutzer/abmelden", {
+            method: "POST"
+        });
+
+        if (!antwort.ok && antwort.status !== 401) {
+            console.warn(
+                "Die serverseitige Abmeldung war nicht erfolgreich."
+            );
+        }
+
+    } catch (fehler) {
+        console.warn(
+            "Der Server war bei der Abmeldung nicht erreichbar."
+        );
+
+    } finally {
+        // Lokale Anmeldung unabhängig von der Serverantwort entfernen
+        anmeldungLoeschen();
+        window.location.href = "index.html";
+    }
 }
 
 // --- Navigation ---
 
 function navigationAnzeigen() {
     const nav = document.getElementById("navigation");
+
     if (!nav) return;
 
     nav.innerHTML = "";
+    nav.setAttribute("aria-label", "Hauptnavigation");
+
     const nutzer = holeNutzer();
 
-    const links = [["index.html", "Startseite"]];
+    const aktuelleSeite =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    const links = [
+        ["index.html", "Startseite"]
+    ];
+
     if (nutzer && nutzer.rolle === "VERMITTLER") {
         links.push(["admin.html", "Verwaltung"]);
     }
+
     if (nutzer) {
         links.push(["profil.html", "Profil"]);
     } else {
@@ -77,37 +128,101 @@ function navigationAnzeigen() {
 
     for (const [ziel, text] of links) {
         const link = document.createElement("a");
+
         link.href = ziel;
         link.textContent = text;
+
+        // Aktuell geöffnete Seite kennzeichnen
+        if (ziel === aktuelleSeite) {
+            link.classList.add("aktiv");
+            link.setAttribute("aria-current", "page");
+        }
+
         nav.appendChild(link);
     }
 
     if (nutzer) {
         const gruss = document.createElement("span");
         gruss.textContent = `Hallo ${nutzer.name}`;
+
         nav.appendChild(gruss);
 
         const abmeldeLink = document.createElement("a");
+
         abmeldeLink.href = "#";
         abmeldeLink.textContent = "Abmelden";
+
         abmeldeLink.onclick = (event) => {
             event.preventDefault();
             abmelden();
         };
+
         nav.appendChild(abmeldeLink);
     }
 }
 
-// Beim Laden prüfen, ob die gespeicherte Anmeldung noch gilt
+// --- Sitzung beim Laden überprüfen ---
+
 async function anmeldungPruefen() {
-    if (holeToken()) {
-        const antwort = await apiFetch("/api/nutzer/me");
-        if (antwort.ok) {
-            // Aktuelle Daten übernehmen (z. B. nach Namensänderung)
-            anmeldungSpeichern(holeToken(), await antwort.json());
-        }
+    const token = holeToken();
+
+    if (!token) {
+        anmeldungLoeschen();
+        navigationAnzeigen();
+        return null;
     }
+
+    try {
+        const antwort = await apiFetch("/api/nutzer/me");
+
+        // Zwischenzeitlich geänderte Sitzung nicht überschreiben
+        if (holeToken() !== token) {
+            navigationAnzeigen();
+            return null;
+        }
+
+        if (antwort.ok) {
+            const nutzer = await antwort.json();
+
+            if (holeToken() !== token) {
+                navigationAnzeigen();
+                return null;
+            }
+
+            anmeldungSpeichern(token, nutzer);
+            navigationAnzeigen();
+
+            // Bereits angemeldete Nutzer rollenabhängig weiterleiten
+            const aktuelleSeite =
+                window.location.pathname.split("/").pop();
+
+            if (aktuelleSeite === "anmelden.html") {
+                window.location.href =
+                    nutzer.rolle === "VERMITTLER"
+                        ? "admin.html"
+                        : "index.html";
+            }
+
+            return nutzer;
+        }
+
+        if (antwort.status === 401 || antwort.status === 403) {
+            anmeldungLoeschen();
+        } else {
+            console.warn(
+                "Die Sitzung konnte nicht überprüft werden."
+            );
+        }
+
+    } catch (fehler) {
+        // Bei Netzwerkproblemen die Sitzung nicht sofort verwerfen
+        console.warn(
+            "Der Server ist momentan nicht erreichbar."
+        );
+    }
+
     navigationAnzeigen();
+    return null;
 }
 
 // --- Gemeinsame Anzeige-Hilfen (Profil und Verwaltung) ---
@@ -128,4 +243,7 @@ function terminFormatieren(text) {
     });
 }
 
-anmeldungPruefen();
+// Navigation initial anzeigen und Sitzung überprüfen
+navigationAnzeigen();
+
+const sitzungsPruefung = anmeldungPruefen();

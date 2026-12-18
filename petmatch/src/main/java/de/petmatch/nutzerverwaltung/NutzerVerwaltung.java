@@ -1,13 +1,36 @@
 package de.petmatch.nutzerverwaltung;
 
+import de.petmatch.events.EventPublisher;
+
+import java.time.Instant;
+import java.util.function.Consumer;
+
 public class NutzerVerwaltung {
 
     private final NutzerRepository repository;
     private final Sitzungsverwaltung sitzungsverwaltung;
 
+    private final EventPublisher<NutzerRegistriert>
+            registrierungsPublisher = new EventPublisher<>();
+
+    private final EventPublisher<NutzerAngemeldet>
+            anmeldungsPublisher = new EventPublisher<>();
+
     public NutzerVerwaltung(NutzerRepository repository) {
         this.repository = repository;
         this.sitzungsverwaltung = new Sitzungsverwaltung();
+    }
+
+    public void beiRegistrierung(
+            Consumer<NutzerRegistriert> listener) {
+
+        registrierungsPublisher.abonnieren(listener);
+    }
+
+    public void beiAnmeldung(
+            Consumer<NutzerAngemeldet> listener) {
+
+        anmeldungsPublisher.abonnieren(listener);
     }
 
     public Nutzer registrieren(
@@ -25,6 +48,13 @@ public class NutzerVerwaltung {
         );
 
         repository.speichern(nutzer);
+
+        registrierungsPublisher.veroeffentlichen(
+                new NutzerRegistriert(
+                        nutzer.getId(),
+                        Instant.now()
+                )
+        );
 
         return nutzer;
     }
@@ -48,9 +78,18 @@ public class NutzerVerwaltung {
             );
         }
 
-        return sitzungsverwaltung.sitzungErstellen(
+        String token = sitzungsverwaltung.sitzungErstellen(
                 nutzer.getId()
         );
+
+        anmeldungsPublisher.veroeffentlichen(
+                new NutzerAngemeldet(
+                        nutzer.getId(),
+                        Instant.now()
+                )
+        );
+
+        return token;
     }
 
     public void abmelden(String token) {

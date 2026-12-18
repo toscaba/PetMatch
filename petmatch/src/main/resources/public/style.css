@@ -1,23 +1,30 @@
-/* ===== Farben an einer Stelle festlegen ===== */
-/* So kann man das ganze Farbschema später hier oben ändern */
+
+/* ===== Farben und Gestaltung ===== */
+
 :root {
-  --hintergrund: #faf7f2;   /* warmes Creme */
-  --flaeche: #ffffff;       /* Weiß für Karten und Formular */
-  --text: #2b2b2b;          /* fast Schwarz */
-  --text-leise: #6b6b6b;    /* Grau für Nebeninfos */
-  --gruen: #4f7d5c;         /* Hauptfarbe: Salbeigrün */
-  --gruen-dunkel: #3d6248;  /* für Hover */
-  --gruen-hell: #e8f0ea;    /* für Tabellenkopf */
-  --akzent: #d9774b;        /* Terrakotta für Links */
-  --rot: #b54848;           /* für Löschen */
-  --rand: #e6e0d8;          /* feine Linien */
+  --hintergrund: #faf7f2;
+  --flaeche: #ffffff;
+  --text: #2b2b2b;
+  --text-leise: #6b6b6b;
+  --gruen: #4f7d5c;
+  --gruen-dunkel: #3d6248;
+  --gruen-hell: #e8f0ea;
+  --akzent: #d9774b;
+  --rot: #b54848;
+  --rot-hell: #fbeaea;
+  --rand: #e6e0d8;
   --radius: 12px;
   --schatten: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 /* ===== Grundlayout der Seite ===== */
+
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -41,14 +48,19 @@ h2 {
   margin-top: 2rem;
 }
 
-/* ===== Navigation oben rechts ===== */
+/* ===== Navigation ===== */
+
 nav {
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem 1rem;
 }
 
 nav a,
 nav span {
-  margin-left: 1rem;
+  margin-left: 0;
 }
 
 a {
@@ -61,7 +73,14 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ===== Formular "Neues Tier" ===== */
+nav a.aktiv {
+  color: var(--gruen-dunkel);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ===== Allgemeine Formulare ===== */
+
 form {
   display: flex;
   flex-wrap: wrap;
@@ -75,28 +94,53 @@ form {
 input,
 textarea {
   flex: 1 1 150px;
+  min-width: 0;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--rand);
   border-radius: 8px;
   font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
 }
 
-/* Rahmen in Grün, wenn man in ein Feld klickt */
+select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 2.2rem 0.6rem 0.8rem;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--flaeche);
+
+  /* Einheitliche Darstellung auch in Safari */
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f7d5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+}
+
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--gruen);
   box-shadow: 0 0 0 3px var(--gruen-hell);
 }
 
-/* Rahmen in Grün, wenn man in ein Feld klickt */
-input:focus {
-  outline: none;
-  border-color: var(--gruen);
-  box-shadow: 0 0 0 3px var(--gruen-hell);
+textarea {
+  flex-basis: 100%;
+  min-height: 5rem;
+  font-family: inherit;
+  resize: vertical;
 }
 
 /* ===== Buttons ===== */
+
 button {
   background: var(--gruen);
   color: white;
@@ -105,15 +149,153 @@ button {
   padding: 0.6rem 1rem;
   font-size: 0.95rem;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: var(--gruen-dunkel);
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gruen-dunkel);
+  outline-offset: 4px;
+}
+
+/* ===== Anmeldung und Registrierung ===== */
+
+.auth-seite {
+  margin-top: 2rem;
+}
+
+.auth-einleitung {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-einleitung p {
+  color: var(--text-leise);
+  margin-top: 0.5rem;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.auth-bereich {
+  min-width: 0;
+  background: var(--flaeche);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--schatten);
+  border-top: 5px solid var(--gruen);
+}
+
+.auth-bereich h2 {
+  margin: 0 0 0.4rem;
+  color: var(--gruen-dunkel);
+}
+
+.auth-beschreibung {
+  color: var(--text-leise);
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+
+.auth-formular {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ===== Gemeinsame Formularfelder ===== */
+
+.formular-feld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.formular-feld label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.formular-feld input,
+.formular-feld select,
+.formular-feld textarea {
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 44px;
+}
+
+.formular-feld textarea {
+  min-height: 120px;
+}
+
+.formular-hinweis {
+  color: var(--text-leise);
+  font-size: 0.8rem;
+}
+
+.auth-formular button {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* ===== Fehler- und Erfolgsmeldungen ===== */
+
+.formular-meldung {
+  margin: 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.auth-formular .formular-meldung:empty,
+.profil-formular .formular-meldung:empty {
+  margin: -1.1rem 0 0;
+}
+
+.formular-meldung:not(:empty) {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+
+.formular-meldung.fehler {
+  background: var(--rot-hell);
+  color: #963737;
+  border-color: var(--rot);
+}
+
+.formular-meldung.erfolg {
+  background: var(--gruen-hell);
+  color: var(--gruen-dunkel);
+  border-color: var(--gruen);
+}
+
+.formular-meldung.info {
+  background: var(--hintergrund);
+  color: var(--text);
+  border-color: var(--akzent);
+}
+
 /* ===== Tabelle in der Verwaltung ===== */
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -145,19 +327,19 @@ td button {
   padding: 0.4rem 0.8rem;
 }
 
-/* Der letzte Button in jeder Zeile ist "Löschen": dezent rot */
 td button:last-child {
   background: white;
   color: var(--rot);
   border: 1px solid var(--rot);
 }
 
-td button:last-child:hover {
+td button:last-child:hover:not(:disabled) {
   background: var(--rot);
   color: white;
 }
 
 /* ===== Tierkarten auf der Startseite ===== */
+
 .karten {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -174,7 +356,6 @@ td button:last-child:hover {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Karte hebt sich leicht an, wenn man mit der Maus drüberfährt */
 .karte:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
@@ -189,7 +370,9 @@ td button:last-child:hover {
   margin: 0.3rem 0;
   color: var(--text-leise);
 }
+
 /* ===== Suchleiste auf der Startseite ===== */
+
 .suche {
   display: flex;
   flex-wrap: wrap;
@@ -197,39 +380,125 @@ td button:last-child:hover {
   margin-top: 1rem;
 }
 
-select {
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--rand);
-  border-radius: 8px;
-  font-size: 1rem;
-  background: var(--flaeche);
-}
-
-select:focus {
-  outline: none;
-  border-color: var(--gruen);
-  box-shadow: 0 0 0 3px var(--gruen-hell);
-}
-
 /* ===== Profilseite ===== */
-textarea {
-  flex-basis: 100%;
-  min-height: 5rem;
-  font-family: inherit;
+
+.profil-seite {
+  margin-top: 2rem;
+}
+
+.profil-einleitung {
+  margin-bottom: 2rem;
+}
+
+.profil-einleitung p {
+  color: var(--text-leise);
+  margin-top: 0.5rem;
+}
+
+.profil-bereich {
+  min-width: 0;
+  background: var(--flaeche);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--schatten);
+  border-top: 5px solid var(--gruen);
+}
+
+.profil-bereich h2 {
+  margin: 0 0 0.4rem;
+  color: var(--gruen-dunkel);
+}
+
+.profil-beschreibung {
+  color: var(--text-leise);
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+
+.profil-formular {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.profil-formular button {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+.profil-seite > .formular-meldung:not(:empty) {
+  margin-bottom: 1.5rem;
 }
 
 label.checkbox {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
   flex-basis: 100%;
+  cursor: pointer;
 }
 
 label.checkbox input {
   flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gruen);
+  cursor: pointer;
+}
+
+/* ===== Terminanfragen im Profil ===== */
+
+.tabellen-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabellen-container table {
+  min-width: 520px;
+  box-shadow: none;
+}
+
+.tabellen-container td {
+  vertical-align: middle;
+}
+
+.termin-status {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eeeeee;
+  color: #555555;
+}
+
+.termin-status.angefragt {
+  background: #fff1d6;
+  color: #80540b;
+}
+
+.termin-status.bestaetigt {
+  background: var(--gruen-hell);
+  color: var(--gruen-dunkel);
+}
+
+.termin-status.abgelehnt {
+  background: var(--rot-hell);
+  color: #963737;
+}
+
+.termin-status.zurueckgezogen {
+  background: #eeeeee;
+  color: #555555;
 }
 
 /* ===== Termin anfragen auf der Tierkarte ===== */
+
 .anfrage {
   display: flex;
   flex-wrap: wrap;
@@ -247,4 +516,103 @@ label.checkbox input {
   flex-basis: 100%;
   margin: 0;
   font-size: 0.9rem;
+}
+
+/* ===== Responsive Gestaltung ===== */
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .auth-seite,
+  .profil-seite {
+    margin-top: 1.5rem;
+  }
+
+  .auth-einleitung,
+  .profil-einleitung {
+    margin-bottom: 1.5rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .tabellen-container table {
+    display: table;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 1rem 0.8rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .auth-bereich,
+  .profil-bereich {
+    padding: 1.2rem;
+  }
+
+  form {
+    padding: 1rem;
+  }
+
+  .auth-formular,
+  .profil-formular {
+    padding: 0;
+  }
+
+  .profil-formular button {
+    width: 100%;
+  }
+
+  .karten {
+    grid-template-columns: 1fr;
+  }
+
+  .suche > * {
+    width: 100%;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+}
+
+/* ===== Reduzierte Animationen ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  button,
+  .karte {
+    transition: none;
+  }
+
+  .karte:hover {
+    transform: none;
+  }
+
 }
