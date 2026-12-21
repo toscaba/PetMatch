@@ -125,10 +125,10 @@ public class TerminVerwaltung {
     // Prüft, ob der Nutzer für dieses Tier noch eine offene Anfrage hat.
     private boolean hatOffeneAnfrage(Long tierId, Long nutzerId) {
 
-        return anfrageRepository.findenNachTier(tierId).stream()
-                .anyMatch(anfrage ->
-                        Objects.equals(anfrage.getNutzerId(), nutzerId)
-                                && anfrage.getStatus() == TerminStatus.ANGEFRAGT
-                );
+        AnfrageFilter offeneAnfrageDesNutzers = AnfrageFilter.fuerTier(tierId)
+                .und(AnfrageFilter.vonNutzer(nutzerId))
+                .und(AnfrageFilter.offen());
+
+        return !anfrageRepository.finden(offeneAnfrageDesNutzers).isEmpty();
     }
 }

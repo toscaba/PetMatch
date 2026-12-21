@@ -43,29 +43,21 @@ public class TerminanfrageRepository {
         return new ArrayList<>(anfragen.values());
     }
 
+    // Alle Anfragen, auf die der Filter passt.
+    public List<Terminanfrage> finden(AnfrageFilter filter) {
+        return anfragen.values().stream()
+                .filter(filter::passt)
+                .toList();
+    }
+
     // Alle Anfragen zu einem Tier, z. B. für die Übersicht des Vermittlers.
     public List<Terminanfrage> findenNachTier(Long tierId) {
-        List<Terminanfrage> ergebnis = new ArrayList<>();
-
-        for (Terminanfrage anfrage : anfragen.values()) {
-            if (Objects.equals(anfrage.getTierId(), tierId)) {
-                ergebnis.add(anfrage);
-            }
-        }
-
-        return ergebnis;
+        return finden(AnfrageFilter.fuerTier(tierId));
     }
 
     // Alle Anfragen eines Nutzers, z. B. für die Übersicht des Interessenten.
     public List<Terminanfrage> findenNachNutzer(Long nutzerId) {
-        List<Terminanfrage> ergebnis = new ArrayList<>();
-
-        for (Terminanfrage anfrage : anfragen.values()) {
-            if (Objects.equals(anfrage.getNutzerId(), nutzerId)) {
-                ergebnis.add(anfrage);
-            }
-        }
-
-        return ergebnis;
+        return finden(AnfrageFilter.vonNutzer(nutzerId));
     }
 }
+
