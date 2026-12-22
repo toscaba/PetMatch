@@ -97,17 +97,12 @@ public class TerminVerwaltung {
 
     // Holt ein Tier aus dem Repository oder meldet, dass es fehlt.
     private Tier findeTier(Long tierId) {
-
-        Tier tier = (tierId == null) ? null : tierRepository.finden(tierId);
-
-        if (tier == null) {
-            throw new IllegalArgumentException(
-                    "Dieses Tier gibt es nicht."
-            );
-        }
-
-        return tier;
+        return tierRepository.finden(tierId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Dieses Tier gibt es nicht."
+                ));
     }
+
     // Holt eine Anfrage aus dem Repository oder meldet, dass sie fehlt.
     private Terminanfrage findeAnfrage(long anfrageId) {
 
@@ -125,10 +120,10 @@ public class TerminVerwaltung {
     // Prüft, ob der Nutzer für dieses Tier noch eine offene Anfrage hat.
     private boolean hatOffeneAnfrage(Long tierId, Long nutzerId) {
 
-        return anfrageRepository.findenNachTier(tierId).stream()
-                .anyMatch(anfrage ->
-                        Objects.equals(anfrage.getNutzerId(), nutzerId)
-                                && anfrage.getStatus() == TerminStatus.ANGEFRAGT
-                );
+        AnfrageFilter offeneAnfrageDesNutzers = AnfrageFilter.fuerTier(tierId)
+                .und(AnfrageFilter.vonNutzer(nutzerId))
+                .und(AnfrageFilter.offen());
+
+        return !anfrageRepository.finden(offeneAnfrageDesNutzers).isEmpty();
     }
 }

@@ -69,14 +69,11 @@ public class NutzerVerwaltung {
             );
         }
 
-        Nutzer nutzer = repository.findenNachEmail(email);
-
-        if (nutzer == null || !nutzer.passwortPruefen(passwort)) {
-
-            throw new IllegalArgumentException(
-                    "E-Mail-Adresse oder Passwort ungueltig."
-            );
-        }
+        Nutzer nutzer = repository.findenNachEmail(email)
+                .filter(n -> n.passwortPruefen(passwort))
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "E-Mail-Adresse oder Passwort ungueltig."
+                ));
 
         String token = sitzungsverwaltung.sitzungErstellen(
                 nutzer.getId()

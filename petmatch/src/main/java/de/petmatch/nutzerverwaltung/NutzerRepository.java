@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class NutzerRepository {
 
@@ -33,7 +34,7 @@ public class NutzerRepository {
             );
         }
 
-        if (findenNachEmail(neuerNutzer.getEmail()) != null) {
+        if (findenNachEmail(neuerNutzer.getEmail()).isPresent()) {
             throw new IllegalStateException(
                     "Diese E-Mail-Adresse ist bereits registriert."
             );
@@ -46,20 +47,13 @@ public class NutzerRepository {
         return nutzer.get(id);
     }
 
-    public synchronized Nutzer findenNachEmail(String email) {
-
-        if (email == null) {
-            return null;
-        }
-
-        for (Nutzer gespeicherterNutzer : nutzer.values()) {
-
-            if (gespeicherterNutzer.getEmail().equalsIgnoreCase(email)) {
-                return gespeicherterNutzer;
-            }
-        }
-
-        return null;
+    // Sucht einen Nutzer per E-Mail (Groß-/Kleinschreibung egal).
+    // Liefert ein leeres Optional, wenn es keinen gibt.
+    public synchronized Optional<Nutzer> findenNachEmail(String email) {
+        return Optional.ofNullable(email)
+                .flatMap(gesucht -> nutzer.values().stream()
+                        .filter(n -> n.getEmail().equalsIgnoreCase(gesucht))
+                        .findFirst());
     }
 
     public synchronized List<Nutzer> alle() {
@@ -79,15 +73,13 @@ public class NutzerRepository {
             );
         }
 
-        Nutzer vorhandenerNutzer = findenNachEmail(email);
-
-        if (vorhandenerNutzer != null
-                && !vorhandenerNutzer.getId().equals(id)) {
-
-            throw new IllegalStateException(
-                    "Diese E-Mail-Adresse ist bereits registriert."
-            );
-        }
+        findenNachEmail(email)
+                .filter(vorhanden -> !vorhanden.getId().equals(id))
+                .ifPresent(vorhanden -> {
+                    throw new IllegalStateException(
+                            "Diese E-Mail-Adresse ist bereits registriert."
+                    );
+                });
 
         nutzer.datenAendern(name, email);
     }
