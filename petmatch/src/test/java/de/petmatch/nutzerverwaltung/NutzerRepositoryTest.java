@@ -1,6 +1,7 @@
 package de.petmatch.nutzerverwaltung;
 
 import org.junit.jupiter.api.Test;
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NutzerRepositoryTest {
@@ -44,17 +45,17 @@ class NutzerRepositoryTest {
         repository.speichern(nutzer);
 
         assertEquals(
-                nutzer,
+                Optional.of(nutzer),
                 repository.findenNachEmail("max@example.com")
         );
     }
 
     @Test
-    void unbekannteEmailLiefertNull() {
+    void unbekannteEmailLiefertLeeresOptional() {
         NutzerRepository repository = new NutzerRepository();
 
-        assertNull(
-                repository.findenNachEmail("unbekannt@example.com")
+        assertTrue(
+                repository.findenNachEmail("unbekannt@example.com").isEmpty()
         );
     }
 
@@ -73,7 +74,7 @@ class NutzerRepositoryTest {
         repository.speichern(nutzer);
 
         assertEquals(
-                nutzer,
+                Optional.of(nutzer),
                 repository.findenNachEmail("MAX@example.com")
         );
     }
@@ -245,10 +246,10 @@ void nutzerOhneIdWirdAbgelehnt() {
 }
 
 @Test
-void fehlendeEmailBeiSucheLiefertNull() {
+void fehlendeEmailBeiSucheLiefertLeeresOptional() {
     NutzerRepository repository = new NutzerRepository();
 
-    assertNull(repository.findenNachEmail(null));
+    assertTrue(repository.findenNachEmail(null).isEmpty());
 }
 
 @Test

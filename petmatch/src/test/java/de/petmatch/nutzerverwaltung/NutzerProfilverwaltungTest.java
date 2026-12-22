@@ -1,6 +1,7 @@
 package de.petmatch.nutzerverwaltung;
 
 import org.junit.jupiter.api.Test;
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NutzerProfilverwaltungTest {
@@ -29,8 +30,8 @@ class NutzerProfilverwaltungTest {
         assertEquals("Max Mueller", nutzer.getName());
         assertEquals("neu@example.com", nutzer.getEmail());
 
-        assertNull(repository.findenNachEmail("max@example.com"));
-        assertEquals(nutzer, repository.findenNachEmail("neu@example.com"));
+        assertTrue(repository.findenNachEmail("max@example.com").isEmpty());
+        assertEquals(Optional.of(nutzer), repository.findenNachEmail("neu@example.com"));
 
         assertNotNull(
                 verwaltung.anmelden("neu@example.com", "Test1234!")
