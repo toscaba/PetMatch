@@ -97,17 +97,12 @@ public class TerminVerwaltung {
 
     // Holt ein Tier aus dem Repository oder meldet, dass es fehlt.
     private Tier findeTier(Long tierId) {
-
-        Tier tier = (tierId == null) ? null : tierRepository.finden(tierId);
-
-        if (tier == null) {
-            throw new IllegalArgumentException(
-                    "Dieses Tier gibt es nicht."
-            );
-        }
-
-        return tier;
+        return tierRepository.finden(tierId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Dieses Tier gibt es nicht."
+                ));
     }
+
     // Holt eine Anfrage aus dem Repository oder meldet, dass sie fehlt.
     private Terminanfrage findeAnfrage(long anfrageId) {
 

@@ -23,6 +23,7 @@ import io.javalin.http.staticfiles.Location;
 
 import java.util.function.Consumer;
 import java.util.Map;
+import java.util.Optional;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 
@@ -487,11 +488,8 @@ public class App {
     // Sucht das Tier und prüft, ob es dem angemeldeten Vermittler gehört
     private static Tier eigenesTierFinden(Nutzer vermittler, long tierId) {
 
-        Tier tier = repository.finden(tierId);
-
-        if (tier == null) {
-            throw new NotFoundResponse("Tier nicht gefunden.");
-        }
+        Tier tier = repository.finden(tierId)
+                .orElseThrow(() -> new NotFoundResponse("Tier nicht gefunden."));
 
         if (!tier.gehoertZu(vermittler.getId())) {
             throw new ForbiddenResponse("Das ist nicht dein Tier.");
@@ -561,18 +559,20 @@ public class App {
         }
     }
 
-    // Nur die nötigen Daten der Anfrage an das Frontend senden
     private static TerminAntwort terminAntwort(Terminanfrage anfrage) {
 
-        Tier tier = repository.finden(anfrage.getTierId());
-        Nutzer interessent = nutzerRepository.finden(anfrage.getNutzerId());
+        Optional<Tier> tier = repository.finden(anfrage.getTierId());
+        Optional<Nutzer> interessent = Optional.ofNullable(
+                nutzerRepository.finden(anfrage.getNutzerId())
+        );
+
         return new TerminAntwort(
                 anfrage.getId(),
                 anfrage.getTierId(),
-                tier == null ? null : tier.getName(),
+                tier.map(Tier::getName).orElse(null),
                 anfrage.getNutzerId(),
-                interessent == null ? null : interessent.getName(),
-                interessent == null ? null : interessent.getInteressentenprofil(),
+                interessent.map(Nutzer::getName).orElse(null),
+                interessent.map(Nutzer::getInteressentenprofil).orElse(null),
                 anfrage.getWunschtermin().toString(),
                 anfrage.getStatus()
         );
